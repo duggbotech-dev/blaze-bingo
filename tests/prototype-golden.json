@@ -1,0 +1,1619 @@
+{
+ "hash": {
+  "": 2166136261,
+  "a": 3826002220,
+  "NG-4821": 4130584496,
+  "MX-1000#12": 3492792632,
+  "Blaze ₦": 2387018325
+ },
+ "rng12345": [
+  0.9797282677609473,
+  0.3067522644996643,
+  0.484205421525985,
+  0.817934412509203,
+  0.5094283693470061
+ ],
+ "rngNG": [
+  0.7168727109674364,
+  0.14075606828555465,
+  0.28614640911109746
+ ],
+ "shuffle10": [
+  1,
+  8,
+  4,
+  6,
+  3,
+  2,
+  9,
+  10,
+  5,
+  7
+ ],
+ "card_NG4821_12": [
+  [
+   4,
+   29,
+   33,
+   50,
+   61
+  ],
+  [
+   6,
+   25,
+   41,
+   56,
+   63
+  ],
+  [
+   8,
+   30,
+   0,
+   53,
+   75
+  ],
+  [
+   1,
+   19,
+   36,
+   49,
+   72
+  ],
+  [
+   12,
+   21,
+   35,
+   48,
+   62
+  ]
+ ],
+ "card_MX1000_1": [
+  [
+   6,
+   24,
+   35,
+   59,
+   70
+  ],
+  [
+   1,
+   29,
+   44,
+   53,
+   65
+  ],
+  [
+   5,
+   26,
+   0,
+   56,
+   71
+  ],
+  [
+   10,
+   18,
+   38,
+   57,
+   67
+  ],
+  [
+   2,
+   22,
+   32,
+   50,
+   61
+  ]
+ ],
+ "games": {
+  "NG-4821": [
+   [
+    "Aba club that won the CAF Champions League twice?",
+    "Enyimba"
+   ],
+   [
+    "Spicy grilled meat skewers sold at night?",
+    "Suya"
+   ],
+   [
+    "Actress famous for village and action roles from Kogi?",
+    "Mercy Johnson"
+   ],
+   [
+    "River that joins the Niger at Lokoja?",
+    "Benue"
+   ],
+   [
+    "Gospel singer known for \"Onise Iyanu\"?",
+    "Nathaniel Bassey"
+   ],
+   [
+    "One-year national service for graduates?",
+    "NYSC"
+   ],
+   [
+    "Popular sausage roll sold in traffic?",
+    "Gala"
+   ],
+   [
+    "Big women's head tie?",
+    "Gele"
+   ],
+   [
+    "\"Starboy\" behind the hit \"Essence\" with Tems?",
+    "Wizkid"
+   ],
+   [
+    "Swallow made from garri?",
+    "Eba"
+   ],
+   [
+    "In what year did the Nigerian Civil War begin?",
+    "1967"
+   ],
+   [
+    "Name of Fela's band in the 1970s?",
+    "Africa 70"
+   ],
+   [
+    "Abuja's national stadium is named after…?",
+    "Moshood Abiola"
+   ],
+   [
+    "Author of \"Efuru\", Nigeria's first female novelist in English?",
+    "Flora Nwapa"
+   ],
+   [
+    "Comedian-actor behind \"Back to School\"?",
+    "Bovi"
+   ],
+   [
+    "Wizkid album named after his home city?",
+    "Made in Lagos"
+   ],
+   [
+    "Year Nigeria won its second AFCON, in Tunisia?",
+    "1994"
+   ],
+   [
+    "British-Nigerian two-time heavyweight champion?",
+    "Anthony Joshua"
+   ],
+   [
+    "In what year did Nigeria win its third AFCON title?",
+    "2013"
+   ],
+   [
+    "Street dance from Agege made famous in 2018?",
+    "Shaku Shaku"
+   ],
+   [
+    "Festival honouring a river goddess in Osun State?",
+    "Osun-Osogbo"
+   ],
+   [
+    "Singer of \"Ara\" who married Adesua Etomi?",
+    "Banky W"
+   ],
+   [
+    "Name of Nigeria's federal parliament?",
+    "National Assembly"
+   ],
+   [
+    "Founder of Fuji music?",
+    "Sikiru Ayinde Barrister"
+   ],
+   [
+    "Lagos traffic management agency?",
+    "LASTMA"
+   ],
+   [
+    "Actress in \"Lionheart\", Nigeria's first Netflix original film?",
+    "Genevieve"
+   ],
+   [
+    "Which state is the \"Centre of Learning\"?",
+    "Kaduna"
+   ],
+   [
+    "Nigerian-born executive who built the Toronto Raptors' title team?",
+    "Masai Ujiri"
+   ],
+   [
+    "Nigeria's largest mobile network, from South Africa?",
+    "MTN"
+   ],
+   [
+    "Nickname for an NYSC member?",
+    "Corper"
+   ],
+   [
+    "Lagos area with a famous canopy walkway nature park?",
+    "Lekki"
+   ],
+   [
+    "Capital of Kebbi State?",
+    "Birnin Kebbi"
+   ],
+   [
+    "Nollywood actress nicknamed \"Omosexy\"?",
+    "Omotola"
+   ],
+   [
+    "Title of the traditional ruler of Benin?",
+    "Oba"
+   ],
+   [
+    "Rema's first name?",
+    "Divine"
+   ],
+   [
+    "People of Rivers State that Saro-Wiwa defended?",
+    "Ogoni"
+   ],
+   [
+    "Hand-woven Yoruba fabric?",
+    "Aso Oke"
+   ],
+   [
+    "Nigeria's longest river?",
+    "Niger"
+   ],
+   [
+    "Nigerian-born NBA legend nicknamed \"The Dream\"?",
+    "Olajuwon"
+   ],
+   [
+    "Nigerian who won the 1986 Nobel Prize in Literature?",
+    "Soyinka"
+   ],
+   [
+    "Nigerian-American star of \"Insecure\"?",
+    "Yvonne Orji"
+   ],
+   [
+    "Nigeria's first university, founded 1948?",
+    "University of Ibadan"
+   ],
+   [
+    "Nigerian-British star of \"12 Years a Slave\"?",
+    "Chiwetel Ejiofor"
+   ],
+   [
+    "Singer of \"Love Nwantiti\"?",
+    "CKay"
+   ],
+   [
+    "Capital of Edo State?",
+    "Benin City"
+   ],
+   [
+    "Matching party fabric for guests?",
+    "Aso Ebi"
+   ],
+   [
+    "Singer of \"Case\" and \"Uyo Meyo\"?",
+    "Teni"
+   ],
+   [
+    "Royal horse parade held in northern cities at Sallah?",
+    "Durbar"
+   ],
+   [
+    "Nigeria's international dialling code?",
+    "+234"
+   ],
+   [
+    "Wizkid's real name?",
+    "Ayo Balogun"
+   ],
+   [
+    "Afrobeats queen who sang \"All Over\"?",
+    "Tiwa Savage"
+   ],
+   [
+    "Who directed the Nollywood hit \"The Wedding Party\"?",
+    "Kemi Adetiba"
+   ],
+   [
+    "Roughly how many languages are spoken in Nigeria?",
+    "500"
+   ],
+   [
+    "Oil city nicknamed the \"Garden City\"?",
+    "Port Harcourt"
+   ],
+   [
+    "Chelsea midfielder who captained Nigeria?",
+    "Mikel"
+   ],
+   [
+    "Mobile network owned by Mike Adenuga?",
+    "Glo"
+   ],
+   [
+    "Dancehall singer of \"Plantain Boy\"?",
+    "Timaya"
+   ],
+   [
+    "Giant rock near Abuja shown on the ₦100 note?",
+    "Zuma Rock"
+   ],
+   [
+    "Capital of Niger State?",
+    "Minna"
+   ],
+   [
+    "Nigeria's oil-rich southern region?",
+    "Niger Delta"
+   ],
+   [
+    "Bank verification number?",
+    "BVN"
+   ],
+   [
+    "University nicknamed the \"University of First Choice\"?",
+    "UNILAG"
+   ],
+   [
+    "Body that conducts elections in Nigeria?",
+    "INEC"
+   ],
+   [
+    "Wizkid's hit with Drake?",
+    "One Dance"
+   ],
+   [
+    "Ikeja area famous for phones and laptops?",
+    "Computer Village"
+   ],
+   [
+    "Coach who won AFCON 2013, \"Big Boss\"?",
+    "Stephen Keshi"
+   ],
+   [
+    "100m hurdles world record holder from Ogun State?",
+    "Tobi Amusan"
+   ],
+   [
+    "National anthem from 1978 to 2024?",
+    "Arise, O Compatriots"
+   ],
+   [
+    "City of Ahmadu Bello University?",
+    "Zaria"
+   ],
+   [
+    "Who was Nigeria's first Prime Minister?",
+    "Tafawa Balewa"
+   ],
+   [
+    "Nigeria's highest-value banknote?",
+    "₦1000"
+   ],
+   [
+    "Crunchy fried dough snack?",
+    "Chin Chin"
+   ],
+   [
+    "Nigerian singer who won a Grammy for \"Wait for U\"?",
+    "Tems"
+   ],
+   [
+    "\"King\" of juju music?",
+    "King Sunny Adé"
+   ],
+   [
+    "Midfielder famous for his volley against Spain in 1998?",
+    "Oliseh"
+   ]
+  ],
+  "AF-1234": [
+   [
+    "Horn of Africa country with the longest mainland coastline?",
+    "Somalia"
+   ],
+   [
+    "Sudanese billionaire with a prize for good governance?",
+    "Mo Ibrahim"
+   ],
+   [
+    "River on South Africa's northern border?",
+    "Limpopo"
+   ],
+   [
+    "Lake also called Lake Nyasa?",
+    "Lake Malawi"
+   ],
+   [
+    "Ghanaian dance that went global in 2012?",
+    "Azonto"
+   ],
+   [
+    "Congolese forest animal related to the giraffe?",
+    "Okapi"
+   ],
+   [
+    "Portuguese-speaking country with Luanda as capital?",
+    "Angola"
+   ],
+   [
+    "Ivorian midfielder, four-time African Player of the Year?",
+    "Yaya Touré"
+   ],
+   [
+    "Ghanaian word for \"welcome\"?",
+    "Akwaaba"
+   ],
+   [
+    "How many countries are in Africa?",
+    "54"
+   ],
+   [
+    "Semi-arid belt south of the Sahara?",
+    "Sahel"
+   ],
+   [
+    "Rwanda's president since 2000?",
+    "Kagame"
+   ],
+   [
+    "Egypt's greatest pharaoh, builder of Abu Simbel?",
+    "Ramesses II"
+   ],
+   [
+    "Algerian folk-pop music?",
+    "Raï"
+   ],
+   [
+    "Highest summit of Kilimanjaro?",
+    "Uhuru Peak"
+   ],
+   [
+    "Abbreviation of the African Union's predecessor?",
+    "OAU"
+   ],
+   [
+    "Kenyan grilled meat?",
+    "Nyama Choma"
+   ],
+   [
+    "Year South Africa won the Rugby World Cup at home?",
+    "1995"
+   ],
+   [
+    "Kenyan who first ran a marathon under 2 hours?",
+    "Kipchoge"
+   ],
+   [
+    "Ghanaian sculptor famous for bottle-cap tapestries?",
+    "El Anatsui"
+   ],
+   [
+    "South African singer known as \"Mama Africa\"?",
+    "Miriam Makeba"
+   ],
+   [
+    "Animal famous for its \"laugh\"?",
+    "Hyena"
+   ],
+   [
+    "Pounded cassava and plantain dough in Ghana?",
+    "Fufu"
+   ],
+   [
+    "Sacred throne of the Asante people?",
+    "Golden Stool"
+   ],
+   [
+    "Lion-bodied statue beside the pyramids?",
+    "Sphinx"
+   ],
+   [
+    "Cameroonian who danced at the corner flag at Italia 90?",
+    "Roger Milla"
+   ],
+   [
+    "South African cream liqueur from the marula fruit?",
+    "Amarula"
+   ],
+   [
+    "Capital of Lesotho?",
+    "Maseru"
+   ],
+   [
+    "Africa's first elected female president, of Liberia?",
+    "Ellen Johnson Sirleaf"
+   ],
+   [
+    "Island prison where Mandela was held?",
+    "Robben Island"
+   ],
+   [
+    "Inland river delta in Botswana?",
+    "Okavango"
+   ],
+   [
+    "Country of the Pyramids of Giza?",
+    "Egypt"
+   ],
+   [
+    "Country called the \"Pearl of Africa\"?",
+    "Uganda"
+   ],
+   [
+    "Capital of The Gambia?",
+    "Banjul"
+   ],
+   [
+    "Ethiopian spicy chicken stew?",
+    "Doro Wat"
+   ],
+   [
+    "Africa's rank among continents by size?",
+    "Second"
+   ],
+   [
+    "Famous cape near Cape Town?",
+    "Cape of Good Hope"
+   ],
+   [
+    "Ivorian band of \"Premier Gaou\"?",
+    "Magic System"
+   ],
+   [
+    "Black Consciousness leader who died in police custody in 1977?",
+    "Steve Biko"
+   ],
+   [
+    "Ghanaian symbols stamped on cloth?",
+    "Adinkra"
+   ],
+   [
+    "Nickname of Egypt's national football team?",
+    "Pharaohs"
+   ],
+   [
+    "South African golfer with nine majors?",
+    "Gary Player"
+   ],
+   [
+    "Red felt hat named after a Moroccan city?",
+    "Fez"
+   ],
+   [
+    "Ethiopian emperor seen as a messiah by Rastafarians?",
+    "Haile Selassie"
+   ],
+   [
+    "Zimbabwean swimmer elected IOC president in 2025?",
+    "Kirsty Coventry"
+   ],
+   [
+    "Botswana sprinter who won 200m gold at Paris 2024?",
+    "Letsile Tebogo"
+   ],
+   [
+    "Kenyan author of \"Weep Not, Child\"?",
+    "Ngũgĩ"
+   ],
+   [
+    "Capital of Tunisia?",
+    "Tunis"
+   ],
+   [
+    "Eggs poached in tomato sauce from North Africa?",
+    "Shakshuka"
+   ],
+   [
+    "Currency of Morocco?",
+    "Dirham"
+   ],
+   [
+    "Zulu greeting meaning \"I see you\"?",
+    "Sawubona"
+   ],
+   [
+    "Country with the \"Eye of the Sahara\"?",
+    "Mauritania"
+   ],
+   [
+    "Mountain range across Morocco, Algeria and Tunisia?",
+    "Atlas"
+   ],
+   [
+    "Senegal's poet-president?",
+    "Senghor"
+   ],
+   [
+    "Drink that was first found in Ethiopia?",
+    "Coffee"
+   ],
+   [
+    "Country where you find Table Mountain?",
+    "South Africa"
+   ],
+   [
+    "Narrow country between Ghana and Benin?",
+    "Togo"
+   ],
+   [
+    "Congolese doctor and 2018 Nobel Peace laureate?",
+    "Denis Mukwege"
+   ],
+   [
+    "Largest lake in Africa?",
+    "Lake Victoria"
+   ],
+   [
+    "South African actress who won an Oscar for \"Monster\"?",
+    "Charlize Theron"
+   ],
+   [
+    "South African city called \"Jozi\" or \"Egoli\"?",
+    "Johannesburg"
+   ],
+   [
+    "Capital of Burkina Faso?",
+    "Ouagadougou"
+   ],
+   [
+    "River that Victoria Falls is on?",
+    "Zambezi"
+   ],
+   [
+    "Ethiopian head of the World Health Organization?",
+    "Tedros"
+   ],
+   [
+    "Egyptian temples moved to escape Lake Nasser?",
+    "Abu Simbel"
+   ],
+   [
+    "South African casino resort in North West?",
+    "Sun City"
+   ],
+   [
+    "Stiff maize porridge in Kenya?",
+    "Ugali"
+   ],
+   [
+    "Malian kora master?",
+    "Toumani Diabaté"
+   ],
+   [
+    "Ugandan street snack of chapati rolled with eggs?",
+    "Rolex"
+   ],
+   [
+    "Huge volcanic crater in Tanzania full of wildlife?",
+    "Ngorongoro"
+   ],
+   [
+    "Ancient Egyptian picture writing?",
+    "Hieroglyphs"
+   ],
+   [
+    "Country of Timbuktu and the Djenné mosque?",
+    "Mali"
+   ],
+   [
+    "1974 Ali vs Foreman fight in Kinshasa?",
+    "Rumble in the Jungle"
+   ],
+   [
+    "South Africa's longest river?",
+    "Orange River"
+   ],
+   [
+    "South African people famous for painted houses?",
+    "Ndebele"
+   ]
+  ],
+  "WD-9999": [
+   [
+    "Currency of China?",
+    "Yuan"
+   ],
+   [
+    "Largest animal ever?",
+    "Blue Whale"
+   ],
+   [
+    "Capital of Australia?",
+    "Canberra"
+   ],
+   [
+    "White marble tomb in Agra, India?",
+    "Taj Mahal"
+   ],
+   [
+    "Roman city buried by Mount Vesuvius?",
+    "Pompeii"
+   ],
+   [
+    "Capital of Portugal?",
+    "Lisbon"
+   ],
+   [
+    "Sea creature with no brain or heart?",
+    "Jellyfish"
+   ],
+   [
+    "Countries co-hosting the 2026 World Cup?",
+    "USA, Canada, Mexico"
+   ],
+   [
+    "Biggest penguin, living in Antarctica?",
+    "Emperor Penguin"
+   ],
+   [
+    "Boiling point of water in °C?",
+    "100"
+   ],
+   [
+    "Capital of South Korea?",
+    "Seoul"
+   ],
+   [
+    "Queen of rap of \"Super Bass\"?",
+    "Nicki Minaj"
+   ],
+   [
+    "Ancient hilltop citadel in Athens?",
+    "Acropolis"
+   ],
+   [
+    "Space telescope launched in 1990?",
+    "Hubble"
+   ],
+   [
+    "Capital of New Zealand?",
+    "Wellington"
+   ],
+   [
+    "New name of Twitter since 2023?",
+    "X"
+   ],
+   [
+    "Smart sea mammal that uses clicks to talk?",
+    "Dolphin"
+   ],
+   [
+    "Swedish flat-pack furniture store?",
+    "IKEA"
+   ],
+   [
+    "Astronomer who improved the telescope and studied Jupiter?",
+    "Galileo"
+   ],
+   [
+    "Final game of American football's NFL season?",
+    "Super Bowl"
+   ],
+   [
+    "PSY's viral 2012 hit?",
+    "Gangnam Style"
+   ],
+   [
+    "First artificial satellite, 1957?",
+    "Sputnik"
+   ],
+   [
+    "City of Times Square and the Statue of Liberty?",
+    "New York"
+   ],
+   [
+    "World's fastest bird when diving?",
+    "Peregrine Falcon"
+   ],
+   [
+    "Grand Slam played at Roland Garros?",
+    "French Open"
+   ],
+   [
+    "Founder of Amazon?",
+    "Bezos"
+   ],
+   [
+    "Paris museum where the Mona Lisa hangs?",
+    "Louvre"
+   ],
+   [
+    "Animal that starts life as a tadpole?",
+    "Frog"
+   ],
+   [
+    "Paris club that won the 2025 Champions League?",
+    "PSG"
+   ],
+   [
+    "Festival of colours celebrated in India?",
+    "Holi"
+   ],
+   [
+    "Film where Kevin is left behind at Christmas?",
+    "Home Alone"
+   ],
+   [
+    "Composer who went deaf but kept composing?",
+    "Beethoven"
+   ],
+   [
+    "Swedish inventor of dynamite who founded the Nobel Prizes?",
+    "Alfred Nobel"
+   ],
+   [
+    "Spanish painter of \"Guernica\"?",
+    "Picasso"
+   ],
+   [
+    "Mountain range across Switzerland, Austria and France?",
+    "Alps"
+   ],
+   [
+    "King crowned in Britain in 2023?",
+    "Charles III"
+   ],
+   [
+    "\"Land of the Rising Sun\"?",
+    "Japan"
+   ],
+   [
+    "Famous clock tower bell in London?",
+    "Big Ben"
+   ],
+   [
+    "\"Land of Fire and Ice\"?",
+    "Iceland"
+   ],
+   [
+    "Planet famous for its rings?",
+    "Saturn"
+   ],
+   [
+    "City hosting the 2028 Summer Olympics?",
+    "Los Angeles"
+   ],
+   [
+    "Capital of Spain?",
+    "Madrid"
+   ],
+   [
+    "Puerto Rican star of reggaeton?",
+    "Bad Bunny"
+   ],
+   [
+    "First person to walk on the Moon?",
+    "Armstrong"
+   ],
+   [
+    "Board game with kings, queens and pawns?",
+    "Chess"
+   ],
+   [
+    "Capital of Thailand?",
+    "Bangkok"
+   ],
+   [
+    "Capital of the Netherlands?",
+    "Amsterdam"
+   ],
+   [
+    "Inventor of AC electricity whose name is on a car brand?",
+    "Nikola Tesla"
+   ],
+   [
+    "\"Queen of Crime\" who created Hercule Poirot?",
+    "Agatha Christie"
+   ],
+   [
+    "Golfer with 15 majors, nicknamed \"Tiger\"?",
+    "Tiger Woods"
+   ],
+   [
+    "Plague that killed millions in the 1300s?",
+    "Black Death"
+   ],
+   [
+    "Best Picture Oscar winner of 2024 about the atomic bomb?",
+    "Oppenheimer"
+   ],
+   [
+    "Battle royale game by Epic Games?",
+    "Fortnite"
+   ],
+   [
+    "US holiday with turkey in November?",
+    "Thanksgiving"
+   ],
+   [
+    "Sweet made from cocoa beans?",
+    "Chocolate"
+   ],
+   [
+    "Morse code distress signal?",
+    "SOS"
+   ],
+   [
+    "Global body headquartered in New York, founded 1945?",
+    "United Nations"
+   ],
+   [
+    "Actor who was the \"Fresh Prince of Bel-Air\"?",
+    "Will Smith"
+   ],
+   [
+    "Swedish band of \"Dancing Queen\"?",
+    "ABBA"
+   ],
+   [
+    "Building with sail-shaped roofs in Australia?",
+    "Sydney Opera House"
+   ],
+   [
+    "Indian cricketer called the \"Little Master\"?",
+    "Tendulkar"
+   ],
+   [
+    "TV series about the Iron Throne?",
+    "Game of Thrones"
+   ],
+   [
+    "Author of \"Oliver Twist\"?",
+    "Charles Dickens"
+   ],
+   [
+    "Japanese martial art meaning \"empty hand\"?",
+    "Karate"
+   ],
+   [
+    "Year World War I began?",
+    "1914"
+   ],
+   [
+    "How many chambers does the human heart have?",
+    "Four chambers"
+   ],
+   [
+    "Japan's highest mountain?",
+    "Mount Fuji"
+   ],
+   [
+    "Mexican painter famous for self-portraits?",
+    "Frida Kahlo"
+   ],
+   [
+    "Scientist who won Nobel Prizes in physics and chemistry?",
+    "Marie Curie"
+   ],
+   [
+    "Author of the \"Harry Potter\" books?",
+    "J.K. Rowling"
+   ],
+   [
+    "Capital of India?",
+    "New Delhi"
+   ],
+   [
+    "Cowboy toy in \"Toy Story\"?",
+    "Woody"
+   ],
+   [
+    "Country where the Industrial Revolution began?",
+    "Britain"
+   ],
+   [
+    "Japanese dish of vinegared rice and raw fish?",
+    "Sushi"
+   ],
+   [
+    "Fruit used to make guacamole?",
+    "Avocado"
+   ]
+  ],
+  "MX-1000": [
+   [
+    "Spanish tennis star born in 2003?",
+    "Alcaraz"
+   ],
+   [
+    "News TV station called \"Nigeria's Most Awarded\"?",
+    "Channels"
+   ],
+   [
+    "Gospel singer of \"Way Maker\"?",
+    "Sinach"
+   ],
+   [
+    "Ghanaian fermented corn and cassava dough?",
+    "Banku"
+   ],
+   [
+    "Ugandan singer of \"Sitya Loss\"?",
+    "Eddy Kenzo"
+   ],
+   [
+    "Which state is the \"Coal City State\"?",
+    "Enugu"
+   ],
+   [
+    "Barcelona Femení striker and 6-time African Player?",
+    "Oshoala"
+   ],
+   [
+    "Shakespeare's Prince of Denmark?",
+    "Hamlet"
+   ],
+   [
+    "Capital of Morocco?",
+    "Rabat"
+   ],
+   [
+    "Kenyan who first ran a marathon under 2 hours?",
+    "Kipchoge"
+   ],
+   [
+    "Biggest K-pop boy band?",
+    "BTS"
+   ],
+   [
+    "Currency of Brazil?",
+    "Real"
+   ],
+   [
+    "South America's great mountain range?",
+    "Andes"
+   ],
+   [
+    "Pidgin word for \"what\"?",
+    "Wetin"
+   ],
+   [
+    "First female Prime Minister of the UK?",
+    "Thatcher"
+   ],
+   [
+    "Ghanaian rapper of \"Adonai\"?",
+    "Sarkodie"
+   ],
+   [
+    "Capital of Chad?",
+    "N'Djamena"
+   ],
+   [
+    "100 of these make one naira?",
+    "Kobo"
+   ],
+   [
+    "Farthest planet from the Sun?",
+    "Neptune"
+   ],
+   [
+    "Author of \"1984\" and \"Animal Farm\"?",
+    "George Orwell"
+   ],
+   [
+    "Nigerian-born executive who built the Toronto Raptors' title team?",
+    "Masai Ujiri"
+   ],
+   [
+    "Lagos bridge to the Island, once Africa's longest?",
+    "Third Mainland"
+   ],
+   [
+    "Funke Akindele's famous comedy character?",
+    "Jenifa"
+   ],
+   [
+    "Moroccan city of the Jemaa el-Fnaa square?",
+    "Marrakech"
+   ],
+   [
+    "Leader of India's non-violent independence movement?",
+    "Gandhi"
+   ],
+   [
+    "Narrow country between Ghana and Benin?",
+    "Togo"
+   ],
+   [
+    "Author of \"Things Fall Apart\"?",
+    "Achebe"
+   ],
+   [
+    "Speed of light, roughly, in km per second?",
+    "300,000"
+   ],
+   [
+    "Animal called the \"king of the jungle\"?",
+    "Lion"
+   ],
+   [
+    "Wizkid's real name?",
+    "Ayo Balogun"
+   ],
+   [
+    "Which state is the \"State of the Living Spring\"?",
+    "Osun"
+   ],
+   [
+    "Capital of Canada?",
+    "Ottawa"
+   ],
+   [
+    "Ghanaian fermented corn dough dish?",
+    "Kenkey"
+   ],
+   [
+    "Ancient stone city that gave a country its name?",
+    "Great Zimbabwe"
+   ],
+   [
+    "Africa's richest man, the cement billionaire?",
+    "Dangote"
+   ],
+   [
+    "Capital of Algeria?",
+    "Algiers"
+   ],
+   [
+    "Sci-fi film about aliens in Johannesburg?",
+    "District 9"
+   ],
+   [
+    "Horn of Africa country with the longest mainland coastline?",
+    "Somalia"
+   ],
+   [
+    "Huge market town on the Niger in Anambra State?",
+    "Onitsha"
+   ],
+   [
+    "Film about Mandela and the 1995 Rugby World Cup?",
+    "Invictus"
+   ],
+   [
+    "Year Nigeria won its second AFCON, in Tunisia?",
+    "1994"
+   ],
+   [
+    "Drum that can mimic Yoruba speech?",
+    "Talking drum"
+   ],
+   [
+    "Actor who played Black Panther?",
+    "Chadwick Boseman"
+   ],
+   [
+    "Mysterious creator of Bitcoin?",
+    "Satoshi Nakamoto"
+   ],
+   [
+    "Africa's second-highest mountain?",
+    "Mount Kenya"
+   ],
+   [
+    "Explorer who reached the Americas in 1492?",
+    "Columbus"
+   ],
+   [
+    "Which state is the \"State of Harmony\"?",
+    "Kwara"
+   ],
+   [
+    "River that flows through Paris?",
+    "Seine"
+   ],
+   [
+    "White marble tomb in Agra, India?",
+    "Taj Mahal"
+   ],
+   [
+    "Bollywood's \"King Khan\"?",
+    "Shah Rukh Khan"
+   ],
+   [
+    "Comedy show of Papa, Mama and Ajasco?",
+    "Papa Ajasco"
+   ],
+   [
+    "Capital of New Zealand?",
+    "Wellington"
+   ],
+   [
+    "Group that sang \"Olufunmi\"?",
+    "Styl-Plus"
+   ],
+   [
+    "Kenya's second city on the coast?",
+    "Mombasa"
+   ],
+   [
+    "Superman's home planet?",
+    "Krypton"
+   ],
+   [
+    "Singer of \"Buga\"?",
+    "Kizz Daniel"
+   ],
+   [
+    "Kenyan javelin champion who learned from YouTube?",
+    "Julius Yego"
+   ],
+   [
+    "Nintendo's famous plumber?",
+    "Mario"
+   ],
+   [
+    "Nigerian-born NBA legend nicknamed \"The Dream\"?",
+    "Olajuwon"
+   ],
+   [
+    "How many rings are on the Olympic flag?",
+    "Five rings"
+   ],
+   [
+    "Capital of Guinea?",
+    "Conakry"
+   ],
+   [
+    "NBA star \"Greek Freak\" with Nigerian parents?",
+    "Giannis"
+   ],
+   [
+    "Kenyan band of \"Suzanna\"?",
+    "Sauti Sol"
+   ],
+   [
+    "Capital of Seychelles?",
+    "Victoria"
+   ],
+   [
+    "Semi-arid belt south of the Sahara?",
+    "Sahel"
+   ],
+   [
+    "Capital of Jigawa State?",
+    "Dutse"
+   ],
+   [
+    "Big December street party in Cross River's capital?",
+    "Calabar Carnival"
+   ],
+   [
+    "Sea animal with three hearts and eight arms?",
+    "Octopus"
+   ],
+   [
+    "Lion, leopard, elephant, buffalo and rhino together?",
+    "Big Five"
+   ],
+   [
+    "Capital of Turkey?",
+    "Ankara"
+   ],
+   [
+    "Nickname of Nigeria's men's basketball team?",
+    "D'Tigers"
+   ],
+   [
+    "Our home galaxy?",
+    "Milky Way"
+   ],
+   [
+    "Chemical symbol for gold?",
+    "Au"
+   ],
+   [
+    "Highest summit of Kilimanjaro?",
+    "Uhuru Peak"
+   ],
+   [
+    "Moroccan mile world record holder?",
+    "El Guerrouj"
+   ]
+  ],
+  "MX-5555": [
+   [
+    "Ghanaian mix of highlife and hip hop?",
+    "Hiplife"
+   ],
+   [
+    "Building with sail-shaped roofs in Australia?",
+    "Sydney Opera House"
+   ],
+   [
+    "Title of the traditional ruler of Benin?",
+    "Oba"
+   ],
+   [
+    "Nigeria's national identity number?",
+    "NIN"
+   ],
+   [
+    "Comedian with the dreadlocks and \"Shaggi\" voice?",
+    "Broda Shaggi"
+   ],
+   [
+    "Luke Skywalker's father in \"Star Wars\"?",
+    "Darth Vader"
+   ],
+   [
+    "Year South Africa won the Rugby World Cup at home?",
+    "1995"
+   ],
+   [
+    "Ivorian band of \"Premier Gaou\"?",
+    "Magic System"
+   ],
+   [
+    "Capital of Jigawa State?",
+    "Dutse"
+   ],
+   [
+    "Capital of Mali?",
+    "Bamako"
+   ],
+   [
+    "\"Queen of Crime\" who created Hercule Poirot?",
+    "Agatha Christie"
+   ],
+   [
+    "Capital of Niger State?",
+    "Minna"
+   ],
+   [
+    "Bollywood's \"King Khan\"?",
+    "Shah Rukh Khan"
+   ],
+   [
+    "Ethiopian who held the 5000m and 10000m world records for 15 years?",
+    "Bekele"
+   ],
+   [
+    "Company that trains African software engineers?",
+    "Andela"
+   ],
+   [
+    "Largest country in Africa by area?",
+    "Algeria"
+   ],
+   [
+    "King of Opobo who fought the British?",
+    "Jaja"
+   ],
+   [
+    "Ancient Edo kingdom famous for its bronzes?",
+    "Benin"
+   ],
+   [
+    "Legendary Egyptian singer \"Star of the East\"?",
+    "Umm Kulthum"
+   ],
+   [
+    "Zimbabwe's leader from 1980 to 2017?",
+    "Mugabe"
+   ],
+   [
+    "Currency of India?",
+    "Indian Rupee"
+   ],
+   [
+    "Capital of Nigeria?",
+    "Abuja"
+   ],
+   [
+    "Semi-desert in Botswana home to meerkats?",
+    "Kalahari"
+   ],
+   [
+    "Sea animal with three hearts and eight arms?",
+    "Octopus"
+   ],
+   [
+    "Nickname of Morocco's football team?",
+    "Atlas Lions"
+   ],
+   [
+    "What is Nigeria's currency called?",
+    "Naira"
+   ],
+   [
+    "Country that won independence from Ethiopia in 1993?",
+    "Eritrea"
+   ],
+   [
+    "Muslim month of fasting?",
+    "Ramadan"
+   ],
+   [
+    "Burna Boy's first name?",
+    "Damini"
+   ],
+   [
+    "Nickname of Nigeria's U-20 team?",
+    "Flying Eagles"
+   ],
+   [
+    "Ugandan street snack of chapati rolled with eggs?",
+    "Rolex"
+   ],
+   [
+    "PSY's viral 2012 hit?",
+    "Gangnam Style"
+   ],
+   [
+    "Gospel singer of \"Way Maker\"?",
+    "Sinach"
+   ],
+   [
+    "Morse code distress signal?",
+    "SOS"
+   ],
+   [
+    "Which state is the \"Treasure Base of the Nation\"?",
+    "Rivers"
+   ],
+   [
+    "Nigeria's main music awards?",
+    "Headies"
+   ],
+   [
+    "National anthem restored in 2024?",
+    "Nigeria, We Hail Thee"
+   ],
+   [
+    "Earth's only natural satellite?",
+    "Moon"
+   ],
+   [
+    "Secret British street artist?",
+    "Banksy"
+   ],
+   [
+    "Country with the \"Eye of the Sahara\"?",
+    "Mauritania"
+   ],
+   [
+    "Soul singer of \"Jailer\"?",
+    "Asa"
+   ],
+   [
+    "Long-time president of Russia?",
+    "Putin"
+   ],
+   [
+    "Battle royale game by Epic Games?",
+    "Fortnite"
+   ],
+   [
+    "100m hurdles world record holder from Ogun State?",
+    "Tobi Amusan"
+   ],
+   [
+    "Famous three-week bicycle race in France?",
+    "Tour de France"
+   ],
+   [
+    "Who won the 2022 World Cup?",
+    "Argentina"
+   ],
+   [
+    "Date of Africa Day?",
+    "May 25"
+   ],
+   [
+    "Director of \"Jaws\" and \"E.T.\"?",
+    "Spielberg"
+   ],
+   [
+    "Amapiano producer called the \"King of Amapiano\"?",
+    "Kabza De Small"
+   ],
+   [
+    "Senegalese singer of \"7 Seconds\" with Neneh Cherry?",
+    "Youssou N'Dour"
+   ],
+   [
+    "Ghanaian bean stew with fried plantain?",
+    "Red Red"
+   ],
+   [
+    "Winner of BBNaija 2024, No Loose Guard?",
+    "Kellyrae"
+   ],
+   [
+    "Capital of Imo State?",
+    "Owerri"
+   ],
+   [
+    "Actor called \"RMD\"?",
+    "Richard Mofe-Damijo"
+   ],
+   [
+    "Which state is the \"Pace Setter State\"?",
+    "Oyo"
+   ],
+   [
+    "Egyptian president toppled in 2011?",
+    "Mubarak"
+   ],
+   [
+    "Capital of Eswatini?",
+    "Mbabane"
+   ],
+   [
+    "Word game with letter tiles on a board?",
+    "Scrabble"
+   ],
+   [
+    "TV series about chemistry teacher Walter White?",
+    "Breaking Bad"
+   ],
+   [
+    "Star of the \"Fast & Furious\" films as Dom Toretto?",
+    "Vin Diesel"
+   ],
+   [
+    "Holiest city in Islam?",
+    "Mecca"
+   ],
+   [
+    "Singer called \"the White Zulu\"?",
+    "Johnny Clegg"
+   ],
+   [
+    "Detective who lives at 221B Baker Street?",
+    "Sherlock Holmes"
+   ],
+   [
+    "US President from 2009 to 2017?",
+    "Obama"
+   ],
+   [
+    "Crop Nigeria produces more of than any country, used for garri?",
+    "Cassava"
+   ],
+   [
+    "Coffee chain with a green mermaid logo?",
+    "Starbucks"
+   ],
+   [
+    "Capital of Algeria?",
+    "Algiers"
+   ],
+   [
+    "Nickname of Senegal's national team?",
+    "Lions of Teranga"
+   ],
+   [
+    "Akan symbol meaning \"go back and get it\"?",
+    "Sankofa"
+   ],
+   [
+    "Year Nigeria won its first AFCON, at home in Lagos?",
+    "1980"
+   ],
+   [
+    "Band behind \"Bohemian Rhapsody\"?",
+    "Queen"
+   ],
+   [
+    "Striker nicknamed \"The Bull\"?",
+    "Amokachi"
+   ],
+   [
+    "Year Nigeria joined OPEC?",
+    "1971"
+   ],
+   [
+    "South Africa's legislative capital?",
+    "Cape Town"
+   ],
+   [
+    "Singer of \"I Will Always Love You\"?",
+    "Whitney Houston"
+   ]
+  ]
+ }
+}

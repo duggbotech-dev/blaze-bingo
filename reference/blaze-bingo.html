@@ -1,0 +1,1975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blaze Bingo</title>
+<style>
+:root{--bg:#140c09;--panel:#22150f;--panel2:#2e1c14;--line:#4a2d1f;--green:#ff5a1f;--gold:#ffb703;--text:#f3f1e8;--muted:#a3b5aa;--red:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#0d0705;border-bottom:3px solid var(--green);flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.gamechip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.gamechip b{color:var(--gold)}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:8px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--green);border-color:var(--green);font-weight:700}
+main{padding:20px;max-width:1400px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:17px;color:var(--gold)}
+.panel p.hint{color:var(--muted);font-size:13px;margin:6px 0 12px;line-height:1.5}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:9px;font-size:15px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700}
+.bigid{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+
+/* Caller */
+.caller{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media(max-width:1000px){.caller{grid-template-columns:1fr}}
+.stage{background:radial-gradient(circle at 50% 0%,#4a2214,#1c100b 70%);border:1px solid var(--line);border-radius:18px;padding:30px;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.ball{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffe3a3 22%,var(--gold) 50%,#ff5a1f 100%);color:#2a0d00;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ball .l{font-size:30px;font-weight:900;line-height:1}
+.ball .n{font-size:72px;font-weight:900;line-height:1}
+.question{font-size:clamp(24px,3.4vw,48px);font-weight:800;line-height:1.25;max-width:1000px}
+.answer{font-size:clamp(22px,3vw,40px);font-weight:900;color:var(--gold);min-height:1.3em}
+.answer.hidden{color:transparent;text-shadow:0 0 18px rgba(245,183,0,.6)}
+.counter{color:var(--muted);font-size:16px}
+.keys{color:var(--muted);font-size:13px}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:inherit}
+.board{display:grid;grid-template-columns:28px repeat(15,1fr);gap:4px}
+.board .bl{font-weight:900;color:var(--gold);display:flex;align-items:center;justify-content:center}
+.board .bn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--panel2);color:#8a6a5a;font-size:13px;font-weight:700}
+.board .bn.c{background:var(--green);color:#fff}
+.board .bn.cur{background:var(--gold);color:#1a1300}
+.lastfew{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.lastfew span{background:var(--panel2);padding:4px 10px;border-radius:999px;font-size:13px}
+:fullscreen .stage{min-height:70vh}
+:fullscreen{background:var(--bg)}
+
+/* Verify */
+.result{font-size:28px;font-weight:900;margin:10px 0}
+.result.win{color:var(--green)}.result.lose{color:var(--red)}
+
+/* Questions table */
+table.qt{width:100%;border-collapse:collapse;font-size:14px}
+table.qt th,table.qt td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.qt th{color:var(--gold);position:sticky;top:0;background:var(--panel)}
+table.qt td.a{font-weight:700;color:var(--gold);white-space:nowrap}
+
+/* Card (shared by preview, verify and print) */
+.pcard{background:#fff;color:#111;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif}
+.preview .pcard{width:100%;max-width:420px;aspect-ratio:97/138;padding:14px;border-radius:10px;margin:0 auto}
+.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #e4572e;padding-bottom:3px;margin-bottom:4px}
+.ph b{font-size:15px;letter-spacing:1px;color:#e4572e}
+.ph span{font-size:10px;font-weight:700;max-width:55%;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pgrid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto repeat(5,1fr);border:2px solid #111}
+.pgrid .hl{background:#e4572e;color:#fff;font-weight:900;text-align:center;font-size:16px;padding:2px 0;border:1px solid #111}
+.pgrid .cell{border:1px solid #111;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 2px 2px;overflow:hidden}
+.pgrid .cell i{position:absolute;top:1px;left:3px;font-style:normal;font-size:9px;font-weight:700;color:#555}
+.pgrid .cell span{font-weight:700;font-size:12px;line-height:1.1;word-break:break-word;hyphens:auto}
+.pgrid .cell span.s1{font-size:10.5px}.pgrid .cell span.s2{font-size:9px}
+.pgrid .cell.free{background:#ffb703}
+.pgrid .cell.free span{font-size:10px;font-weight:900}
+.pgrid .cell.mk{background:#ffe0cc}
+.pgrid .cell.win{background:#e4572e;color:#fff}
+.pgrid .cell.win i{color:#fff3ec}
+.pf{display:flex;justify-content:space-between;font-size:9px;margin-top:3px}
+.pf b{font-size:11px}
+
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:8mm}
+  html,body{background:#fff!important;height:auto}
+  header,main{display:none!important}
+  #printArea{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:194mm;height:280mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .page .pcard{border:1px dashed #888;padding:5mm}
+  .page .pgrid .cell span{font-size:9.5pt}
+  .page .pgrid .cell span.s1{font-size:8.2pt}
+  .page .pgrid .cell span.s2{font-size:7pt}
+  .page .pgrid .cell i{font-size:7pt}
+  .page .ph b{font-size:13pt}.page .ph span{font-size:8pt}
+  .page .pgrid .hl{font-size:13pt}
+  .page .pf{font-size:7.5pt}.page .pf b{font-size:9pt}
+  .sheet{font-family:Arial,Helvetica,sans-serif;color:#111}
+  .sheet h1{font-size:15pt;margin:0 0 2mm}
+  .sheet p{font-size:9pt;margin:0 0 3mm}
+  .sheet table{width:100%;border-collapse:collapse;font-size:8.5pt}
+  .sheet th,.sheet td{border:1px solid #999;padding:1.2mm 2mm;text-align:left;vertical-align:top}
+  .sheet th{background:#ffe8dc}
+  .sheet td.n{width:12mm;font-weight:700}
+  .sheet td.a{font-weight:700;width:38mm}
+  .sheet td.t{width:8mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BLAZE <span>BINGO</span></div>
+  <div class="gamechip">Game <b id="hdrId"></b> · <span id="hdrCat"></span></div>
+  <nav>
+    <button data-tab="setup" class="on">1 · Setup &amp; Print</button>
+    <button data-tab="caller">2 · Caller</button>
+    <button data-tab="verify">3 · Check winner</button>
+    <button data-tab="questions">Questions</button>
+  </nav>
+</header>
+
+<main>
+<!-- SETUP -->
+<section class="tab on" id="tab-setup">
+  <div class="grid2">
+    <div>
+      <div class="panel">
+        <h2>Current game</h2>
+        <div class="bigid" id="curId"></div>
+        <dl class="kv" style="margin-top:10px">
+          <dt>Category</dt><dd id="curCat"></dd>
+          <dt>Venue</dt><dd id="curVenue"></dd>
+        </dl>
+        <p class="hint">Every printed card belongs to a Game ID. Keep the ID. You can reuse the same printed cards for many rounds, and reload the ID any time, even after closing the laptop.</p>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h2>Start a new game</h2>
+        <div class="row">
+          <div><label>Category</label>
+            <select id="newCat">
+              <option value="NG">Nigeria</option>
+              <option value="AF">Africa</option>
+              <option value="WD">World</option>
+              <option value="MX">Mixed (Nigeria + Africa + World)</option>
+            </select></div>
+          <div><label>Venue name (printed on cards)</label><input id="venue" placeholder="e.g. Blaze, Lekki"></div>
+        </div>
+        <div class="btns"><button class="btn primary" id="btnNew">Create new game</button></div>
+        <label style="margin-top:18px">…or reload a game you already printed cards for</label>
+        <div class="row">
+          <div><input id="loadId" placeholder="e.g. NG-4821"></div>
+          <div style="flex:0"><button class="btn" id="btnLoad">Load</button></div>
+        </div>
+        <div class="msg" id="setupMsg"></div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h2>Print</h2>
+        <div class="row">
+          <div><label>Number of cards</label><input id="cardCount" type="number" min="1" max="1000" value="100"></div>
+          <div><label>Start at card #</label><input id="cardFrom" type="number" min="1" value="1"></div>
+        </div>
+        <p class="hint">4 cards per A4 page. In the print window, choose <b>Save as PDF</b> and take the file to any print shop on a flash drive or WhatsApp. To print more later, start at the next number (for example 101).</p>
+        <div class="btns">
+          <button class="btn gold" id="btnPrintCards">Print / save cards as PDF</button>
+          <button class="btn" id="btnPrintSheet">Print host answer sheet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel preview">
+      <h2>Card preview: card #<span id="pvNo">1</span></h2>
+      <div id="preview"></div>
+      <div class="btns" style="justify-content:center">
+        <button class="btn" id="pvPrev">◀ Prev</button>
+        <button class="btn" id="pvNext">Next ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLER -->
+<section class="tab" id="tab-caller">
+  <div class="caller" id="callerWrap">
+    <div>
+      <div class="stage" id="stage">
+        <div class="ball" id="ball"><div class="l" id="ballL">–</div><div class="n" id="ballN">?</div></div>
+        <div class="question" id="qText">Press <kbd>Space</kbd> or “Next” to call the first number</div>
+        <div class="answer hidden" id="aText">&nbsp;</div>
+        <div class="counter" id="counter"></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="btnNext">Next number ▶</button>
+        <button class="btn gold" id="btnReveal">Reveal answer</button>
+        <button class="btn" id="btnBack">◀ Back</button>
+        <button class="btn" id="btnFs">Fullscreen (TV)</button>
+        <button class="btn danger" id="btnRound">New round</button>
+      </div>
+      <p class="keys">Shortcuts: <kbd>Space</kbd> next · <kbd>R</kbd> reveal · <kbd>B</kbd> back · <kbd>F</kbd> fullscreen</p>
+    </div>
+    <div class="panel">
+      <h2>Called numbers</h2>
+      <div class="board" id="board"></div>
+      <div class="lastfew" id="lastfew"></div>
+      <label style="margin-top:16px">Win pattern this round</label>
+      <select id="pattern">
+        <option value="line">Any line (row, column or diagonal)</option>
+        <option value="corners">Four corners</option>
+        <option value="full">Full house (whole card)</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section class="tab" id="tab-verify">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Someone shouted BINGO!</h2>
+      <p class="hint">Type the card number or full Card ID printed at the bottom of their card.</p>
+      <div class="row">
+        <div><input id="vInput" placeholder="e.g. 12 or NG-4821-012"></div>
+        <div style="flex:0"><button class="btn primary" id="btnVerify">Check</button></div>
+      </div>
+      <div class="result" id="vResult"></div>
+      <div class="msg" id="vMsg"></div>
+    </div>
+    <div class="panel preview"><div id="vCard"></div></div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="tab" id="tab-questions">
+  <div class="panel">
+    <h2>Question bank</h2>
+    <p class="hint">500 questions per category. Each game draws its own 75, fixed by the Game ID, so printed cards always match. To change questions, edit the <code>BANK_TEXT</code> section near the bottom of this file in any text editor (one <code>Question|Answer</code> per line). Editing the bank changes which questions old Game IDs use, so print fresh cards after any edit.</p>
+    <div class="row"><div style="max-width:260px"><select id="qCat">
+      <option value="GAME">This game's 75 questions</option><option value="NG">Nigeria (all 500)</option><option value="AF">Africa (all 500)</option><option value="WD">World (all 500)</option>
+    </select></div><div style="max-width:320px"><input id="qSearch" placeholder="Search questions or answers"></div><div class="counter" id="qCount" style="flex:0;white-space:nowrap"></div></div>
+    <div style="max-height:65vh;overflow:auto;margin-top:12px"><table class="qt" id="qTable"></table></div>
+  </div>
+</section>
+</main>
+
+<div id="printArea"></div>
+
+<script>
+/* ===================== QUESTION BANKS =====================
+   500 per category. One question per line: Question|Answer
+   Keep answers short (1-3 words) and unique within a category. */
+const BANK_TEXT = {
+NG: `
+In what year did Nigeria gain independence?|1960
+What is the capital city of Nigeria?|Abuja
+Which is Nigeria's largest city?|Lagos
+Who was Nigeria's first Prime Minister?|Tafawa Balewa
+Who was Nigeria's first President?|Azikiwe
+What is Nigeria's currency called?|Naira
+In what year did Nigeria become a republic?|1963
+How many states does Nigeria have?|36
+Nickname of Nigeria's men's national football team?|Super Eagles
+Nickname of Nigeria's women's national football team?|Super Falcons
+Afrobeat pioneer who declared the Kalakuta Republic?|Fela
+Which artist sang "Ye" (2018)?|Burna Boy
+"Starboy" behind the hit "Essence" with Tems?|Wizkid
+Which artist sang "Fall" (2017)?|Davido
+Which artist sang "Calm Down"?|Rema
+Which female star sang "Rush"?|Ayra Starr
+Who directed the Nollywood hit "The Wedding Party"?|Kemi Adetiba
+Lagos bridge to the Island, once Africa's longest?|Third Mainland
+Nigeria's longest river?|Niger
+River that joins the Niger at Lokoja?|Benue
+Giant rock near Abuja shown on the ₦100 note?|Zuma Rock
+Famous rock in Abeokuta?|Olumo
+Party rice dish Nigeria and Ghana fight over?|Jollof
+Melon-seed soup often eaten with pounded yam?|Egusi
+Fried bean cake eaten at breakfast?|Akara
+Spicy grilled meat skewers sold at night?|Suya
+Fried ripe plantain is called…?|Dodo
+Nigerian who won the 1986 Nobel Prize in Literature?|Soyinka
+Author of "Things Fall Apart"?|Achebe
+Author of "Half of a Yellow Sun"?|Adichie
+Nickname of the 1996 Olympic gold-winning football team?|Dream Team
+City where Nigeria won Olympic football gold in 1996?|Atlanta
+Nigerian who won Olympic long jump gold in 1996?|Chioma Ajunwa
+Nigeria's President sworn in in 2023?|Tinubu
+Nigeria's President from 2015 to 2023?|Buhari
+Ancient Edo kingdom famous for its bronzes?|Benin
+Title of the traditional ruler of Ile-Ife?|Ooni
+Northern city famous for ancient walls and dye pits?|Kano
+Oil city nicknamed the "Garden City"?|Port Harcourt
+Pidgin greeting meaning "How are you?"|How far
+Slang for relocating abroad?|Japa
+Pidgin word meaning "to eat"?|Chop
+Word for a boss or big man?|Oga
+Name for Lagos's big December party season?|Detty December
+Lagos masquerade festival with white-robed figures?|Eyo
+Festival honouring a river goddess in Osun State?|Osun-Osogbo
+The Argungu festival in Kebbi is famous for…?|Fishing
+Lagos international airport is named after…?|Murtala Muhammed
+Nigeria's motto: Unity and Faith, Peace and…?|Progress
+The two colours of the Nigerian flag?|Green and White
+Surname of the man who designed Nigeria's flag?|Akinkunmi
+Hausa, Yoruba and which group are Nigeria's largest?|Igbo
+Nollywood actress nicknamed "Omosexy"?|Omotola
+Comedian behind the "AY Live" shows?|AY Makun
+Nigerian-born NBA legend nicknamed "The Dream"?|Olajuwon
+In what year did Nigeria win its third AFCON title?|2013
+Striker named African Footballer of the Year for 2023?|Osimhen
+Arsenal and Nigeria striker nicknamed "Papilo"?|Kanu
+Okocha's famous nickname?|Jay-Jay
+Long-time host of Big Brother Naija?|Ebuka
+Afrobeats queen who sang "All Over"?|Tiwa Savage
+Rapper who founded the YBNL label?|Olamide
+2Face/2Baba's classic love song: "African…"?|Queen
+In what year did the Nigerian Civil War begin?|1967
+Name of the breakaway state in the civil war?|Biafra
+Year the Northern and Southern protectorates merged?|1914
+British governor who led the 1914 amalgamation?|Lugard
+Journalist who suggested the name "Nigeria"?|Flora Shaw
+Famous tall building in Ibadan built from cocoa money?|Cocoa House
+Africa's richest man, the cement billionaire?|Dangote
+City of Nigeria's first TV station, 1959?|Ibadan
+Ancient terracotta culture of central Nigeria?|Nok
+Yellow Lagos minibus?|Danfo
+Motorcycle taxi?|Okada
+Tricycle taxi?|Keke
+Biafran leader during the civil war?|Ojukwu
+Nigeria's head of state during the civil war?|Gowon
+In what year did the Nigerian Civil War end?|1970
+Nigeria's President from 1999 to 2007?|Obasanjo
+Nigeria's first executive President, elected 1979?|Shagari
+Nigeria's President from 2007 to 2010?|Yar'Adua
+Nigeria's President from 2010 to 2015?|Jonathan
+Military ruler who died in office in 1998?|Abacha
+Military President who annulled the June 12 election?|Babangida
+Presumed winner of the annulled 1993 election?|MKO Abiola
+Date of Nigeria's Democracy Day?|June 12
+General who handed power to civilians in 1999?|Abdulsalami
+Vice President under President Tinubu?|Shettima
+Vice President from 2015 to 2023?|Osinbajo
+Vice President from 1999 to 2007?|Atiku
+Nickname of the Presidential Villa in Abuja?|Aso Rock
+Name of Nigeria's federal parliament?|National Assembly
+Body that conducts elections in Nigeria?|INEC
+Agency that fights financial crimes in Nigeria?|EFCC
+Nigeria's national oil company?|NNPC
+Man called the "Father of Nigerian Nationalism"?|Herbert Macaulay
+Women's rights activist and Fela's mother?|Funmilayo Ransome-Kuti
+First Premier of the Western Region?|Awolowo
+Sardauna of Sokoto and Premier of the North?|Ahmadu Bello
+Year of Nigeria's first military coup?|1966
+Year Lagos hosted the FESTAC arts festival?|1977
+Short name of the 1977 Black and African arts festival?|FESTAC
+National anthem from 1978 to 2024?|Arise, O Compatriots
+National anthem restored in 2024?|Nigeria, We Hail Thee
+Year Nigeria joined OPEC?|1971
+Bayelsa town where oil was first found in commercial quantity?|Oloibiri
+Date of Nigeria's Independence Day?|October 1
+Capital of Abia State?|Umuahia
+Capital of Adamawa State?|Yola
+Capital of Akwa Ibom State?|Uyo
+Capital of Anambra State?|Awka
+Capital of Bayelsa State?|Yenagoa
+Capital of Benue State?|Makurdi
+Capital of Borno State?|Maiduguri
+Capital of Cross River State?|Calabar
+Capital of Delta State?|Asaba
+Capital of Ebonyi State?|Abakaliki
+Capital of Edo State?|Benin City
+Capital of Ekiti State?|Ado-Ekiti
+Capital of Imo State?|Owerri
+Capital of Jigawa State?|Dutse
+Capital of Kebbi State?|Birnin Kebbi
+Capital of Kogi State?|Lokoja
+Capital of Kwara State?|Ilorin
+Capital of Lagos State?|Ikeja
+Capital of Nasarawa State?|Lafia
+Capital of Niger State?|Minna
+Capital of Ogun State?|Abeokuta
+Capital of Ondo State?|Akure
+Capital of Plateau State?|Jos
+Capital of Taraba State?|Jalingo
+Capital of Yobe State?|Damaturu
+Capital of Zamfara State?|Gusau
+Which state is "God's Own State"?|Abia
+Which state is the "Land of Promise"?|Akwa Ibom
+Which state is the "Light of the Nation"?|Anambra
+Which state is the "Glory of All Lands"?|Bayelsa
+Which state is the "Food Basket of the Nation"?|Benue State
+Which state is the "Home of Peace", capital Maiduguri?|Borno
+Which state is "The People's Paradise"?|Cross River
+Which state is "The Big Heart"?|Delta
+Which state is the "Salt of the Nation"?|Ebonyi
+Which state is the "Heartbeat of the Nation"?|Edo
+Which state is the "Fountain of Knowledge"?|Ekiti
+Which state is the "Coal City State"?|Enugu
+Which state is the "Eastern Heartland"?|Imo
+Which state is the "State of Harmony"?|Kwara
+Which state is the "Gateway State"?|Ogun
+Which state is the "Sunshine State"?|Ondo
+Which state is the "State of the Living Spring"?|Osun
+Which state is the "Pace Setter State"?|Oyo
+Which state is the "Home of Peace and Tourism"?|Plateau
+Which state is the "Treasure Base of the Nation"?|Rivers
+Which state is the "Confluence State"?|Kogi
+Which state is the "Power State"?|Niger State
+Which state is the "Home of Solid Minerals"?|Nasarawa
+Which state is the "Jewel in the Savannah"?|Gombe
+Which state is the "Pearl of Tourism"?|Bauchi
+Which state is the "Centre of Learning"?|Kaduna
+Which state is the "Home of Hospitality"?|Katsina
+Which state is the "Seat of the Caliphate"?|Sokoto
+Which state is "Nature's Gift to the Nation"?|Taraba
+Which state is the "Pride of the Sahel"?|Yobe
+Which state's slogan is "Farming is our Pride"?|Zamfara
+Which state is the "Land of Equity"?|Kebbi
+Which state is the "Land of Beauty"?|Adamawa
+Which state is "The New World"?|Jigawa
+Cattle ranch resort on a Cross River plateau?|Obudu
+Famous game reserve in Bauchi State?|Yankari
+Waterfall town in Osun State?|Erin-Ijesha
+Large man-made lake and dam on the River Niger?|Kainji
+Shrinking lake in Nigeria's far north-east?|Lake Chad
+Nigeria's highest mountain peak?|Chappal Waddi
+Country on Nigeria's western border?|Benin Republic
+Country on Nigeria's northern border?|Niger Republic
+Country on Nigeria's eastern border?|Cameroon
+Country touching Nigeria at Lake Chad in the north-east?|Chad
+Body of water on Nigeria's southern coast?|Gulf of Guinea
+Big lagoon that Lagos is built around?|Lagos Lagoon
+Lagos area with a famous canopy walkway nature park?|Lekki
+Coastal town with Nigeria's slave route museum?|Badagry
+Big December street party in Cross River's capital?|Calabar Carnival
+Large art gallery in Lekki owned by Nike Okundaye?|Nike Art Gallery
+Iganmu building shaped like a military cap?|National Theatre
+New city being built on reclaimed land off Victoria Island?|Eko Atlantic
+Huge market town on the Niger in Anambra State?|Onitsha
+Big Lagos Island market famous for fabrics?|Balogun
+Ikeja area famous for phones and laptops?|Computer Village
+Huge electronics market in Ojo, Lagos?|Alaba
+Abia city famous for "Made in" shoes and bags?|Aba
+Dry, dusty wind that blows in from the Sahara?|Harmattan
+Nigeria's oil-rich southern region?|Niger Delta
+Rivers State island with Nigeria's big LNG plant?|Bonny
+Delta State oil city with a refinery?|Warri
+Nigeria's international dialling code?|+234
+Nigeria's first university, founded 1948?|University of Ibadan
+Town of the University of Nigeria?|Nsukka
+City of Ahmadu Bello University?|Zaria
+Town of Obafemi Awolowo University?|Ile-Ife
+University nicknamed the "University of First Choice"?|UNILAG
+Nigerian singer who won a Grammy for "Wait for U"?|Tems
+Singer of "Lonely at the Top"?|Asake
+Singer of "Peru"?|Fireboy
+Singer of "Buga"?|Kizz Daniel
+Singer of "Love Nwantiti"?|CKay
+Singer of "Soso"?|Omah Lay
+Singer of "Baby" and "Sip (Alcohol)"?|Joeboy
+Singer of "Skin Tight" and "Leg Over"?|Mr Eazi
+Singer of "Johnny"?|Yemi Alade
+Twin duo who sang "Personally"?|P-Square
+"Koko Master" behind "Oliver Twist"?|D'banj
+Producer who founded Mavin Records?|Don Jazzy
+Record label of Rema and Ayra Starr?|Mavin
+Davido's record label?|DMW
+Burna Boy's Grammy-winning album (2021)?|Twice as Tall
+Burna Boy album named after his nickname?|African Giant
+Wizkid album named after his home city?|Made in Lagos
+Davido's 2023 album?|Timeless
+Nigerian-born singer of "Smooth Operator"?|Sade
+"King" of juju music?|King Sunny Adé
+Juju star called "the Chief Commander"?|Ebenezer Obey
+Music style of King Sunny Adé?|Juju
+Fuji star known as "K1 De Ultimate"?|Wasiu Ayinde
+Founder of Fuji music?|Sikiru Ayinde Barrister
+Music style of Osadebe and Rex Lawson?|Highlife
+Highlife legend who sang "Osondi Owendi"?|Osadebe
+Singer called the "Elegant Stallion"?|Onyeka Onwenu
+Fela's eldest son, the saxophonist?|Femi Kuti
+Fela's son who leads Egypt 80?|Seun Kuti
+Name of Fela's band in the 1970s?|Africa 70
+Drummer who co-created Afrobeat with Fela?|Tony Allen
+Fela's famous Lagos music venue?|Afrika Shrine
+Yearly festival celebrating Fela?|Felabration
+Masked musician of "Konko Below"?|Lagbaja
+Group of 2Face, Blackface and Faze?|Plantashun Boiz
+Group that sang "Olufunmi"?|Styl-Plus
+2Baba's real name?|Innocent Idibia
+Davido's family surname?|Adeleke
+Wizkid's real name?|Ayo Balogun
+Burna Boy's first name?|Damini
+Rema's first name?|Divine
+Igbo rapper of "Fada Fada"?|Phyno
+Singer of "Ashawo" and "Nwa Baby"?|Flavour
+Dancehall singer of "Plantain Boy"?|Timaya
+Reggae-dancehall singer of "My Woman, My Everything"?|Patoranking
+Singer married to Simi?|Adekunle Gold
+Singer of "Duduke"?|Simi
+Singer of "Soapy" and "Am I a Yahoo Boy"?|Naira Marley
+Dance made popular by Zlatan?|Zanku
+Street dance from Agege made famous in 2018?|Shaku Shaku
+Dance made famous by Davido in 2013?|Skelewu
+Singer of "Case" and "Uyo Meyo"?|Teni
+Singer of "Maradona"?|Niniola
+Singer of "Kukere"?|Iyanya
+Singer of "Bumper to Bumper"?|Wande Coal
+Label of D'banj and Don Jazzy in the 2000s?|Mo'Hits
+Label of M.I and Ice Prince?|Chocolate City
+Rapper of "Short Black Boy"?|M.I
+Rapper of "Oleku"?|Ice Prince
+Singer of "Jagbajantis"?|Sound Sultan
+Rapper of "Jaga Jaga"?|Eedris
+Galala star of "Diana"?|Daddy Showkey
+Wizkid's hit with Drake?|One Dance
+Rapper on Tems's Grammy-winning "Wait for U"?|Future
+Pop star on the "Calm Down" remix?|Selena Gomez
+Singer of "Gongo Aso"?|9ice
+Soul singer of "Jailer"?|Asa
+Singer of "Ara" who married Adesua Etomi?|Banky W
+Singer of "Limpopo"?|Kcee
+Street star of "Zazu Zeh"?|Portable
+Gospel singer of "Way Maker"?|Sinach
+Gospel singer of "Excess Love"?|Mercy Chinwo
+Gospel singer known for "Onise Iyanu"?|Nathaniel Bassey
+Nigeria's main music awards?|Headies
+Actress in "Lionheart", Nigeria's first Netflix original film?|Genevieve
+Genevieve Nnaji's 2018 film?|Lionheart
+1992 film that kick-started Nollywood?|Living in Bondage
+Funke Akindele's famous comedy character?|Jenifa
+Nollywood's highest-grossing film, released 2023?|A Tribe Called Judah
+Actress-director of "Battle on Buka Street"?|Funke Akindele
+Nkem Owoh's famous character "in London"?|Osuofia
+Actor who played Okonkwo on TV's "Things Fall Apart"?|Pete Edochie
+Actor called "RMD"?|Richard Mofe-Damijo
+Star of "Living in Bondage: Breaking Free"?|Ramsey Nouah
+Akwa Ibom actress who married Philip Ehiagwina?|Ini Edo
+Actress famous for village and action roles from Kogi?|Mercy Johnson
+Famous short-actor duo Osita Iheme and Chinedu Ikedieze?|Aki and Pawpaw
+Comic actor John Okafor was known as…?|Mr Ibu
+Patience Ozokwor's famous nickname?|Mama G
+Director of "The Figurine" and "Anikulapo"?|Kunle Afolayan
+Director of "Saworoide" and "Arugba"?|Tunde Kelani
+Film featuring crime boss Eniola Salami?|King of Boys
+2023 Netflix thriller starring RMD as a grieving father?|The Black Book
+Kunle Afolayan's 2022 Yoruba epic on Netflix?|Anikulapo
+Nollywood's name is a play on…?|Hollywood
+Africa Magic's big film awards?|AMVCA
+Long-running Wale Adenuga TV drama?|Super Story
+Long-running soap about a film studio?|Tinsel
+Comedy show of Papa, Mama and Ajasco?|Papa Ajasco
+Classic TV series set in Oja village?|Village Headmaster
+Comedy series starring Chief Zebrudaya?|New Masquerade
+Comedian who hosts "Basketmouth Uncensored"?|Basketmouth
+Comedian called the "godfather of stand-up"?|Ali Baba
+Comedian-actor behind "Back to School"?|Bovi
+Skit-maker behind Emanuella's comedy?|Mark Angel
+Skit-maker famous for playing her own strict mum?|Taaooma
+Skit-maker called "Mr Funny"?|Sabinus
+Comedian with the dreadlocks and "Shaggi" voice?|Broda Shaggi
+Winner of BBNaija 2019, Pepper Dem?|Mercy Eke
+Winner of BBNaija 2020, Lockdown?|Laycon
+Winner of BBNaija 2021, Shine Ya Eye?|Whitemoney
+Winner of BBNaija 2022, Level Up?|Phyna
+Winner of BBNaija All Stars 2023?|Ilebaye
+Winner of BBNaija 2024, No Loose Guard?|Kellyrae
+Winner of BBNaija 2017, See Gobbe?|Efe
+Winner of BBNaija 2018, Double Wahala?|Miracle
+Nigeria's national TV network?|NTA
+News TV station called "Nigeria's Most Awarded"?|Channels
+Nigerian-British star of "12 Years a Slave"?|Chiwetel Ejiofor
+Nigerian-British actor who played MLK in "Selma"?|David Oyelowo
+Nigerian-British star of "Harriet" and "Wicked"?|Cynthia Erivo
+Nigerian-British actor who played Finn in "Star Wars"?|John Boyega
+Nigerian-American star of "Orange Is the New Black"?|Uzo Aduba
+Nigerian-American star of "Insecure"?|Yvonne Orji
+Booker Prize winner for "The Famished Road"?|Ben Okri
+Author of "The Palm-Wine Drinkard"?|Tutuola
+Adichie novel about Ifemelu in America?|Americanah
+Soyinka play about Elesin Oba?|Death and the King's Horseman
+Author of "Efuru", Nigeria's first female novelist in English?|Flora Nwapa
+Ogoni activist executed in 1995?|Saro-Wiwa
+People of Rivers State that Saro-Wiwa defended?|Ogoni
+Main character of "Things Fall Apart"?|Okonkwo
+Year Nigeria won its first AFCON, at home in Lagos?|1980
+Year Nigeria won its second AFCON, in Tunisia?|1994
+Country that hosted Nigeria's first World Cup?|USA
+Scorer of Nigeria's first World Cup goal?|Rashidi Yekini
+Coach who won AFCON 2013, "Big Boss"?|Stephen Keshi
+Striker nicknamed "The Bull"?|Amokachi
+Midfielder famous for his volley against Spain in 1998?|Oliseh
+Defender famous for his braided green hair?|Taribo West
+Winger who starred for Ajax and Real Betis?|Finidi
+Scorer of the winner in the 1996 Olympic final?|Amuneke
+Long-time Super Eagles goalkeeper and captain?|Enyeama
+Chelsea midfielder who captained Nigeria?|Mikel
+Chelsea wing-back who scored at the 2018 World Cup?|Victor Moses
+Scorer of a hat-trick in the 2024 Europa League final?|Lookman
+Barcelona Femení striker and 6-time African Player?|Oshoala
+Women's AFCON titles won by the Super Falcons (as of 2025)?|10
+Nickname of Nigeria's U-17 team?|Golden Eaglets
+Nickname of Nigeria's U-20 team?|Flying Eagles
+Year Nigeria won the first U-16 World Cup?|1985
+How many U-17 World Cups has Nigeria won?|5
+Lagos area of the old National Stadium?|Surulere
+Abuja's national stadium is named after…?|Moshood Abiola
+Nickname of Uyo's Godswill Akpabio Stadium?|Nest of Champions
+Aba club that won the CAF Champions League twice?|Enyimba
+Football club nicknamed "Sai Masu Gida"?|Kano Pillars
+Enugu club called the "Flying Antelopes"?|Rangers
+Ibadan football club nicknamed "3SC"?|Shooting Stars
+Abbreviation of Nigeria's top football league?|NPFL
+British-Nigerian two-time heavyweight champion?|Anthony Joshua
+UFC champion "The Last Stylebender"?|Adesanya
+UFC champion "The Nigerian Nightmare"?|Kamaru Usman
+100m hurdles world record holder from Ogun State?|Tobi Amusan
+Sprinter who won Olympic long jump silver in 2008?|Okagbare
+Nickname of Nigeria's women's basketball team?|D'Tigress
+Nickname of Nigeria's men's basketball team?|D'Tigers
+NBA star "Greek Freak" with Nigerian parents?|Giannis
+Nigerian-born executive who built the Toronto Raptors' title team?|Masai Ujiri
+Chess master who played a 60-hour marathon in New York in 2024?|Tunde Onakoya
+Chef who set a cooking marathon record in 2023?|Hilda Baci
+Italian club where Osimhen won Serie A?|Napoli
+Okocha's nephew who plays for Nigeria?|Iwobi
+Team Nigeria has met most at World Cups?|Argentina
+Yoruba yam-flour "swallow" eaten with ewedu?|Amala
+Slimy jute-leaf soup eaten with amala?|Ewedu
+Bean soup eaten with amala and ewedu?|Gbegiri
+Rich Yoruba vegetable stew?|Efo Riro
+Palm-fruit soup from the Delta?|Banga
+Efik vegetable soup?|Afang
+Rich Calabar vegetable soup with waterleaf?|Edikang Ikong
+Igbo soup named after a bitter green?|Bitter Leaf
+Igbo soup thickened with cocoyam?|Oha
+"Draw soup" made from wild mango seeds?|Ogbono
+Northern soft rice "swallow"?|Tuwo
+Northern soup made from baobab leaves?|Miyan Kuka
+Northern rice cakes?|Masa
+Spicy dried meat from the north?|Kilishi
+Millet drink from the north?|Kunu
+Red hibiscus drink?|Zobo
+Millet balls in fresh milk?|Fura da Nono
+Drink tapped from palm trees?|Palm Wine
+Fruity Nigerian party cocktail?|Chapman
+Steamed bean pudding?|Moi Moi
+Swallow made from garri?|Eba
+Grated, dried cassava?|Garri
+Spicy cow-foot dish?|Nkwobi
+Spicy goat-head delicacy?|Isi Ewu
+Spicy broth of goat meat or fish?|Pepper Soup
+Spicy smoked goat-meat party dish?|Asun
+Local brown rice from Ogun State?|Ofada
+Green pepper "designer stew" eaten with ofada?|Ayamase
+Sweet fried dough balls?|Puff-puff
+Crunchy fried dough snack?|Chin Chin
+Roasted plantain sold by the roadside?|Boli
+Soft, dense bread from Lagos?|Agege Bread
+Popular sausage roll sold in traffic?|Gala
+Instant noodles loved across Nigeria?|Indomie
+Mashed beans with dark pepper sauce?|Ewa Agoyin
+Fermented corn porridge, also called ogi or akamu?|Pap
+Puff-puff, samosa and spring rolls at parties?|Small Chops
+Lavish Yoruba party?|Owambe
+Matching party fabric for guests?|Aso Ebi
+Throwing money on dancers at parties?|Spraying
+Big women's head tie?|Gele
+Big flowing men's robe?|Agbada
+Hand-woven Yoruba fabric?|Aso Oke
+Indigo tie-dye fabric from Abeokuta?|Adire
+Yoruba men's cap?|Fila
+Bright wax-print fabric?|Ankara
+Beads worn by Edo royalty?|Coral beads
+Malt drink from Nigerian Breweries?|Maltina
+Igbo greeting meaning "How are you?"|Kedu
+Language of the greeting "Sannu"?|Hausa
+Language of the greeting "Ẹ káàárọ̀"?|Yoruba
+Pidgin word for "trouble"?|Wahala
+Pidgin word for "please"?|Abeg
+Pidgin word for gossip or a story?|Gist
+Pidgin word meaning "to know"?|Sabi
+Pidgin word for "what"?|Wetin
+Pidgin word for a child?|Pikin
+Pidgin phrase meaning "quickly"?|Sharp sharp
+Pidgin for "be alert"?|Shine your eye
+Pidgin for a fool?|Mumu
+Slang for a pampered rich kid?|Ajebutter
+Slang for being broke?|Sapa
+Lagos street toughs?|Area boys
+Bus park tout?|Agbero
+Igbo yam harvest festival?|New Yam Festival
+Royal horse parade held in northern cities at Sallah?|Durbar
+Royal festival of the Obi of Onitsha?|Ofala
+Ijebu-Ode festival with horses and colourful fabrics?|Ojude Oba
+Yoruba ancestral masquerade?|Egungun
+Igbo masquerade tradition?|Mmanwu
+Title of the traditional ruler of Benin?|Oba
+Spiritual leader of Nigeria's Muslims, based in Sokoto?|Sultan
+Title of the traditional ruler of Onitsha?|Obi
+Title of the traditional ruler of Oyo?|Alaafin
+Title of rulers in Kano, Zaria and Katsina?|Emir
+Title of the traditional ruler of Ijebuland?|Awujale
+Title of the traditional ruler of Warri?|Olu
+Drum that can mimic Yoruba speech?|Talking drum
+Igbo clay-pot drum?|Udu
+Gourd rattle covered with beads?|Shekere
+Ancient bronzes found in Anambra State?|Igbo-Ukwu
+Benin ivory mask that became the FESTAC symbol?|Queen Idia
+Warrior queen of Zazzau (Zaria)?|Queen Amina
+Heroine of Ile-Ife who saved her people?|Moremi
+19th-century Lagos merchant whose name is on Tinubu Square?|Efunroye Tinubu
+Founder of the Sokoto Caliphate?|Usman dan Fodio
+Legendary ancestor of the Yoruba?|Oduduwa
+King of Opobo who fought the British?|Jaja
+First African Anglican bishop?|Ajayi Crowther
+Igbo-born freed slave who wrote his famous life story?|Equiano
+Roughly how many languages are spoken in Nigeria?|500
+Nigeria's official language?|English
+Popular nickname for Nigeria?|Naija
+100 of these make one naira?|Kobo
+Nigeria's highest-value banknote?|₦1000
+Owner of Globacom?|Adenuga
+Mobile network owned by Mike Adenuga?|Glo
+Nigeria's largest mobile network, from South Africa?|MTN
+Bank known for its orange colour?|GTBank
+Online shopping site with orange branding, founded in Lagos in 2012?|Jumia
+Lagos payments startup bought by Stripe in 2020?|Paystack
+Payments company founded by Olugbenga Agboola?|Flutterwave
+Company that trains African software engineers?|Andela
+UBA chairman with an entrepreneurship foundation?|Tony Elumelu
+Oil billionaire and one of Africa's richest women?|Alakija
+Nigerian who heads the World Trade Organization?|Okonjo-Iweala
+Nigerian who is UN Deputy Secretary-General?|Amina Mohammed
+Nigerian who led the African Development Bank, 2015–2025?|Adesina
+Nigeria's largest airline today?|Air Peace
+Lagos governor first elected in 2019?|Sanwo-Olu
+Lagos rapid bus system?|BRT
+Lagos traffic management agency?|LASTMA
+Old power company jokingly "Never Expect Power Always"?|NEPA
+Small generator nicknamed after neighbours?|I Better Pass My Neighbour
+Drinking water sold in sachets?|Pure Water
+One-year national service for graduates?|NYSC
+Nickname for an NYSC member?|Corper
+School-leaving exam taken across West Africa?|WAEC
+Body that runs the university entrance exam?|JAMB
+Bank verification number?|BVN
+Nigeria's national identity number?|NIN
+Nigeria's biggest export?|Crude oil
+Crop Nigeria produces more of than any country, used for garri?|Cassava
+Tuber Nigeria is the world's top producer of?|Yam
+Yoruba name for Lagos?|Eko
+The name "Lagos" means what in Portuguese?|Lakes
+`,
+AF: `
+Largest country in Africa by area?|Algeria
+Most populous country in Africa?|Nigeria
+Longest river in Africa?|Nile
+Highest mountain in Africa?|Kilimanjaro
+Largest lake in Africa?|Lake Victoria
+Largest hot desert in the world?|Sahara
+Capital of Kenya?|Nairobi
+Capital of Ghana?|Accra
+Capital of Egypt?|Cairo
+Capital of Ethiopia, home of the African Union?|Addis Ababa
+Executive capital of South Africa?|Pretoria
+Capital of Senegal?|Dakar
+Capital of Morocco?|Rabat
+Capital of Rwanda?|Kigali
+Official capital of Tanzania?|Dodoma
+South Africa's first Black president?|Mandela
+Ghana's first president?|Nkrumah
+African country never colonised, only briefly occupied?|Ethiopia
+West African country that won independence in 1957?|Ghana
+Huge waterfall on the Zambia–Zimbabwe border?|Victoria Falls
+Country of the Pyramids of Giza?|Egypt
+Ancient stone city that gave a country its name?|Great Zimbabwe
+Island nation famous for lemurs?|Madagascar
+Nickname of Egypt's national football team?|Pharaohs
+Who won AFCON 2023 (played in 2024)?|Ivory Coast
+First African team to reach a World Cup semi-final (2022)?|Morocco
+Nickname of Cameroon's national team?|Indomitable Lions
+Nickname of Ghana's national team?|Black Stars
+Nickname of Senegal's national team?|Lions of Teranga
+Ballon d'Or winner who became Liberia's president?|George Weah
+Egyptian forward called the "Egyptian King" at Liverpool?|Salah
+Cameroonian striker, four-time African Player of the Year?|Eto'o
+Ivorian legend who scored in Chelsea's 2012 Champions League final?|Drogba
+Abbreviation of the African Union's predecessor?|OAU
+South African genre famous for its log drum?|Amapiano
+Congolese guitar dance music genre?|Soukous
+Malian Tuareg "desert blues" band?|Tinariwen
+Senegalese singer of "7 Seconds" with Neneh Cherry?|Youssou N'Dour
+South African singer known as "Mama Africa"?|Miriam Makeba
+Ghanaian dancehall star of the "Shatta Movement"?|Shatta Wale
+South African DJ behind "Jerusalema"?|Master KG
+Swahili word for "journey"?|Safari
+Most widely spoken language in East Africa?|Swahili
+Ethiopian spongy sourdough flatbread?|Injera
+North African steamed semolina dish?|Couscous
+South African dried cured meat snack?|Biltong
+Ghanaian fermented corn dough dish?|Kenkey
+Country where you find Table Mountain?|South Africa
+Namibian desert famous for red dunes?|Namib
+Country with more pyramids than Egypt?|Sudan
+Africa's newest country (2011)?|South Sudan
+Animal called the "king of the jungle"?|Lion
+Big Five animal with a horn?|Rhino
+Tanzanian park famous for the great migration?|Serengeti
+Famous Kenyan game reserve?|Maasai Mara
+Volcano range home to mountain gorillas?|Virunga
+How many countries are in Africa?|54
+Strait separating Africa from Spain?|Gibraltar
+Egyptian canal linking the Mediterranean and Red Sea?|Suez
+Southernmost point of Africa?|Cape Agulhas
+Ancient Egyptian "boy king"?|Tutankhamun
+Famous last queen of ancient Egypt?|Cleopatra
+Mali emperor called the richest man in history?|Mansa Musa
+Malian city famous for ancient manuscripts?|Timbuktu
+Kenya's first president?|Kenyatta
+Tanzania's first president, "Mwalimu"?|Nyerere
+Burkina Faso's revolutionary leader killed in 1987?|Sankara
+Kenyan tree-planting Nobel Peace laureate?|Wangari Maathai
+Kenyan who first ran a marathon under 2 hours?|Kipchoge
+Ethiopian who won the 1960 Olympic marathon barefoot?|Abebe Bikila
+Currency of South Africa?|Rand
+Currency of Ghana?|Cedi
+Currency of Kenya?|Shilling
+Official working language of Ethiopia?|Amharic
+Tanzanian island famous for spices?|Zanzibar
+Capital of Algeria?|Algiers
+Capital of Angola?|Luanda
+Official capital of Benin Republic?|Porto-Novo
+Capital of Botswana?|Gaborone
+Capital of Burkina Faso?|Ouagadougou
+Capital of Cameroon?|Yaoundé
+Capital of Cape Verde?|Praia
+Capital of the Central African Republic?|Bangui
+Capital of Chad?|N'Djamena
+Capital of DR Congo?|Kinshasa
+Capital of the Republic of the Congo?|Brazzaville
+Capital of Eritrea?|Asmara
+Capital of Eswatini?|Mbabane
+Capital of Gabon?|Libreville
+Capital of The Gambia?|Banjul
+Capital of Guinea?|Conakry
+Official capital of Ivory Coast?|Yamoussoukro
+Ivory Coast's biggest city and economic capital?|Abidjan
+Capital of Lesotho?|Maseru
+Capital of Liberia?|Monrovia
+Capital of Libya?|Tripoli
+Capital of Madagascar?|Antananarivo
+Capital of Malawi?|Lilongwe
+Capital of Mali?|Bamako
+Capital of Mauritania?|Nouakchott
+Capital of Mauritius?|Port Louis
+Capital of Mozambique?|Maputo
+Capital of Namibia?|Windhoek
+Capital of Niger Republic?|Niamey
+Capital of Nigeria?|Abuja
+Capital of Seychelles?|Victoria
+Capital of Sierra Leone?|Freetown
+Capital of Somalia?|Mogadishu
+Capital of South Sudan?|Juba
+Capital of Togo?|Lomé
+Capital of Tunisia?|Tunis
+Capital of Uganda?|Kampala
+Capital of Zambia?|Lusaka
+Capital of Zimbabwe?|Harare
+South Africa's legislative capital?|Cape Town
+South Africa's judicial capital?|Bloemfontein
+Currency of Morocco?|Dirham
+Currency of Egypt?|Egyptian Pound
+Currency of Ethiopia?|Birr
+Currency of Zambia and Malawi?|Kwacha
+Currency of Sierra Leone?|Leone
+Shared currency of many West and Central African countries?|CFA Franc
+Currency of Botswana, meaning "rain"?|Pula
+Currency of Madagascar?|Ariary
+Currency of Tunisia, Algeria and Libya?|Dinar
+Currency of Angola?|Kwanza
+Currency of Mauritius and Seychelles?|Rupee
+Zimbabwe's gold-backed currency launched in 2024?|ZiG
+Currency of Namibia?|Namibian Dollar
+Currency of Nigeria?|Naira
+Country called the "Land of a Thousand Hills"?|Rwanda
+Country formerly called Swaziland?|Eswatini
+Country formerly called Zaire?|DR Congo
+Country formerly called Upper Volta?|Burkina Faso
+Country formerly called Dahomey?|Benin Republic
+Country formerly called Southern Rhodesia?|Zimbabwe
+Country formerly called Northern Rhodesia?|Zambia
+Country formerly called Nyasaland?|Malawi
+Country formed by Tanganyika and Zanzibar?|Tanzania
+Country formerly called Basutoland?|Lesotho
+Country formerly called Bechuanaland?|Botswana
+Country formerly called South West Africa?|Namibia
+Country founded by freed American slaves in 1847?|Liberia
+Country whose capital was founded for freed slaves?|Sierra Leone
+Smallest country on the African mainland?|Gambia
+Indian Ocean island country, home of the extinct dodo?|Mauritius
+Archipelago of 115 islands in the Indian Ocean?|Seychelles
+Portuguese-speaking country with Luanda as capital?|Angola
+Country of Timbuktu and the Djenné mosque?|Mali
+Country called the "Pearl of Africa"?|Uganda
+Country named after its second-highest mountain?|Kenya
+Horn of Africa country with the longest mainland coastline?|Somalia
+Country with the ruins of ancient Carthage?|Tunisia
+Country with the Roman ruins of Leptis Magna?|Libya
+Small Horn of Africa country hosting many foreign military bases?|Djibouti
+Country whose flag shows an AK-47 rifle?|Mozambique
+Country with Gorée Island and its "Door of No Return"?|Senegal
+Country that won independence from Ethiopia in 1993?|Eritrea
+Country called "Africa in miniature"?|Cameroon
+Country covered almost 90% by forest, capital Libreville?|Gabon
+Only African country with Spanish as an official language?|Equatorial Guinea
+Island nation of singer Cesária Évora?|Cape Verde
+Island nation in the Gulf of Guinea, once a top cocoa producer?|São Tomé and Príncipe
+Country named after a lake, capital N'Djamena?|Chad
+Country named after a river, capital Niamey?|Niger
+Country with the "Eye of the Sahara"?|Mauritania
+Disputed territory south of Morocco?|Western Sahara
+Narrow country between Ghana and Benin?|Togo
+City where the Blue and White Nile meet?|Khartoum
+Second-longest river in Africa, the world's deepest?|Congo River
+World's longest freshwater lake?|Lake Tanganyika
+Lake also called Lake Nyasa?|Lake Malawi
+Lake shared by Nigeria, Niger, Chad and Cameroon?|Lake Chad
+Giant valley running through East Africa?|Rift Valley
+Africa's second-highest mountain?|Mount Kenya
+Semi-desert in Botswana home to meerkats?|Kalahari
+Inland river delta in Botswana?|Okavango
+Mountain range across Morocco, Algeria and Tunisia?|Atlas
+South Africa's highest mountain range?|Drakensberg
+Ethiopian lake that is the source of the Blue Nile?|Lake Tana
+River that Victoria Falls is on?|Zambezi
+River on South Africa's northern border?|Limpopo
+South Africa's longest river?|Orange River
+Third-longest river in Africa, flowing through Mali and Nigeria?|Niger River
+World's largest man-made lake by area, in Ghana?|Lake Volta
+Egyptian town of the High Dam on the Nile?|Aswan
+Huge lake created by Egypt's High Dam?|Lake Nasser
+Ethiopia's giant dam on the Blue Nile?|GERD
+Famous cape near Cape Town?|Cape of Good Hope
+Peninsula containing Somalia, Ethiopia, Eritrea and Djibouti?|Horn of Africa
+Semi-arid belt south of the Sahara?|Sahel
+Highest summit of Kilimanjaro?|Uhuru Peak
+Ethiopian depression, one of the hottest places on Earth?|Danakil
+Lowest point in Africa, in Djibouti?|Lake Assal
+Huge volcanic crater in Tanzania full of wildlife?|Ngorongoro
+South Africa's biggest national park?|Kruger
+Namibian park with a giant salt pan?|Etosha
+Namibian coast littered with shipwrecks?|Skeleton Coast
+Lava lake volcano near Goma, DR Congo?|Nyiragongo
+Huge canyon in southern Namibia?|Fish River Canyon
+Spanish islands off the coast of Morocco?|Canary Islands
+Island prison where Mandela was held?|Robben Island
+Giant "upside-down" tree of the savannah?|Baobab
+Ocean on Africa's west coast?|Atlantic Ocean
+Ocean on Africa's east coast?|Indian Ocean
+Sea between Egypt and Saudi Arabia?|Red Sea
+Sea on Africa's northern coast?|Mediterranean
+Channel between Mozambique and Madagascar?|Mozambique Channel
+Ethiopian emperor seen as a messiah by Rastafarians?|Haile Selassie
+Congo's first prime minister, killed in 1961?|Lumumba
+Long-time ruler who renamed Congo "Zaire"?|Mobutu
+Ugandan dictator of the 1970s?|Idi Amin
+Libyan leader for 42 years?|Gaddafi
+Egyptian president who nationalised the Suez Canal?|Nasser
+Egyptian president who made peace with Israel in 1979?|Sadat
+Egyptian president toppled in 2011?|Mubarak
+Zimbabwe's leader from 1980 to 2017?|Mugabe
+Zambia's first president?|Kaunda
+South African president after Mandela?|Mbeki
+South African president from 2009 to 2018?|Jacob Zuma
+South African president since 2018?|Ramaphosa
+Archbishop who chaired South Africa's Truth Commission?|Desmond Tutu
+Black Consciousness leader who died in police custody in 1977?|Steve Biko
+Last apartheid-era president of South Africa?|De Klerk
+Mandela's ex-wife, "Mother of the Nation"?|Winnie Mandela
+South Africa's system of racial segregation?|Apartheid
+Johannesburg township of the 1976 student uprising?|Soweto
+Township where police killed 69 protesters in 1960?|Sharpeville
+How many years Mandela spent in prison?|27
+Year Mandela was released from prison?|1990
+Year of South Africa's first democratic election?|1994
+Mandela's clan name?|Madiba
+Africa's first elected female president, of Liberia?|Ellen Johnson Sirleaf
+Tanzania's first female president?|Samia Suluhu
+Rwanda's president since 2000?|Kagame
+Battle where Ethiopia defeated Italy in 1896?|Adwa
+Founder of the Zulu kingdom?|Shaka
+Largest ethnic group in South Africa?|Zulu
+Asante queen mother who led a war against the British?|Yaa Asantewaa
+Sacred throne of the Asante people?|Golden Stool
+Ancient Nubian kingdom in today's Sudan?|Kush
+Ancient Ethiopian kingdom famous for its obelisks?|Aksum
+Ethiopian town with churches carved from rock?|Lalibela
+West African empire that conquered Timbuktu in the 1400s?|Songhai
+Founder of the Mali Empire, "the Lion King"?|Sundiata
+Carthaginian general who crossed the Alps with elephants?|Hannibal
+Egypt's greatest pharaoh, builder of Abu Simbel?|Ramesses II
+Egyptian queen famous for her painted bust?|Nefertiti
+Stone that helped decode hieroglyphs?|Rosetta Stone
+Ancient Egyptian picture writing?|Hieroglyphs
+Lion-bodied statue beside the pyramids?|Sphinx
+Burial valley of the pharaohs near Luxor?|Valley of the Kings
+Egyptian city of the ancient great library?|Alexandria
+1884–85 meeting where Europe divided Africa?|Berlin Conference
+Year called "The Year of Africa" for its many independences?|1960
+Year the OAU was founded?|1963
+Year the African Union was founded?|2002
+Kenyan rebellion against British rule in the 1950s?|Mau Mau
+Year Algeria won independence from France?|1962
+Mozambique's first president?|Samora Machel
+Namibia's first president?|Sam Nujoma
+Botswana's first president?|Seretse Khama
+Ghanaian UN Secretary-General?|Kofi Annan
+Egyptian UN Secretary-General?|Boutros-Ghali
+Ethiopian head of the World Health Organization?|Tedros
+Ethiopian PM who won the 2019 Nobel Peace Prize?|Abiy Ahmed
+First African to win the Nobel Peace Prize, in 1960?|Albert Luthuli
+Liberian peace activist and 2011 Nobel laureate?|Leymah Gbowee
+Congolese doctor and 2018 Nobel Peace laureate?|Denis Mukwege
+Egyptian Nobel Literature laureate of 1988?|Naguib Mahfouz
+South African author, Nobel Literature 1991?|Nadine Gordimer
+South African author of "Disgrace", Nobel 2003?|Coetzee
+Zanzibar-born Nobel Literature laureate of 2021?|Gurnah
+Kenyan author of "Weep Not, Child"?|Ngũgĩ
+South African comedian, author of "Born a Crime"?|Trevor Noah
+Sudanese billionaire with a prize for good governance?|Mo Ibrahim
+Movement for unity of all Africans?|Pan-Africanism
+Southern African idea "I am because we are"?|Ubuntu
+Kenya's motto, meaning "pull together"?|Harambee
+Swahili for "no worries"?|Hakuna Matata
+Swahili for "hello"?|Jambo
+Swahili word for "thank you"?|Asante
+Zulu greeting meaning "I see you"?|Sawubona
+Ghanaian word for "welcome"?|Akwaaba
+Senegal's famous spirit of hospitality?|Teranga
+Akan symbol meaning "go back and get it"?|Sankofa
+Colourful woven cloth of Ghana?|Kente
+Ghanaian symbols stamped on cloth?|Adinkra
+Red felt hat named after a Moroccan city?|Fez
+South African people famous for painted houses?|Ndebele
+Malian city with the world's largest mud-brick building?|Djenné
+Casablanca mosque with a minaret on the sea?|Hassan II Mosque
+Egyptian temples moved to escape Lake Nasser?|Abu Simbel
+How many months in the Ethiopian calendar?|13
+Drink that was first found in Ethiopia?|Coffee
+Red bush tea from South Africa?|Rooibos
+Beninese singer with five Grammys?|Angélique Kidjo
+Malian "golden voice" singer with albinism?|Salif Keita
+Malian blues guitarist who won two Grammys?|Ali Farka Touré
+Malian kora master?|Toumani Diabaté
+21-string West African harp?|Kora
+Zimbabwean thumb piano?|Mbira
+Goblet drum from West Africa?|Djembe
+West African wooden xylophone?|Balafon
+Cape Verdean "barefoot diva"?|Cesária Évora
+South African trumpeter of "Grazing in the Grass"?|Hugh Masekela
+South African choir on Paul Simon's "Graceland"?|Ladysmith Black Mambazo
+South African singer of "Vulindlela"?|Brenda Fassie
+South African reggae star killed in 2007?|Lucky Dube
+Singer called "the White Zulu"?|Johnny Clegg
+South African house-based genre of the 1990s?|Kwaito
+South African DJ who won a Grammy in 2022?|Black Coffee
+South African singer of "Water", Grammy 2024?|Tyla
+Tanzanian Bongo Flava superstar?|Diamond Platnumz
+Tanzanian pop genre?|Bongo Flava
+Kenyan band of "Suzanna"?|Sauti Sol
+Ugandan singer of "Sitya Loss"?|Eddy Kenzo
+Congolese guitarist of TPOK Jazz?|Franco
+Congolese star called "Le Grand Mopao"?|Koffi Olomide
+Congolese singer called "Dicap la Merveille"?|Fally Ipupa
+Congolese music added to UNESCO heritage in 2021?|Congolese Rumba
+Ivorian dance music style?|Coupé-décalé
+Ivorian band of "Premier Gaou"?|Magic System
+Ghanaian dance that went global in 2012?|Azonto
+Ghanaian mix of highlife and hip hop?|Hiplife
+Ghanaian rapper of "Adonai"?|Sarkodie
+Ghanaian reggae-dancehall star from Ashaiman?|Stonebwoy
+Ghanaian rapper of "Kwaku the Traveller"?|Black Sherif
+Egyptian pop star of "Habibi Ya Nour El Ain"?|Amr Diab
+Legendary Egyptian singer "Star of the East"?|Umm Kulthum
+Algerian folk-pop music?|Raï
+Algerian "King of Raï" who sang "Aïcha"?|Khaled
+South African rapper of "Hell Naw"?|Nasty C
+South African rapper "Mufasa"?|Cassper Nyovest
+Amapiano producer called the "King of Amapiano"?|Kabza De Small
+South African band on Shakira's "Waka Waka"?|Freshlyground
+Guinean singer of "Yé ké yé ké"?|Mory Kanté
+Cameroonian saxophonist of "Soul Makossa"?|Manu Dibango
+Cameroonian dance music genre?|Makossa
+Nickname of South Africa's football team?|Bafana Bafana
+Nickname of Algeria's football team?|Desert Foxes
+Nickname of Morocco's football team?|Atlas Lions
+Nickname of Tunisia's football team?|Eagles of Carthage
+Nickname of Ivory Coast's football team?|Elephants
+Nickname of DR Congo's football team?|Leopards
+Nickname of Kenya's football team?|Harambee Stars
+Nickname of Zambia's football team?|Chipolopolo
+Senegalese forward who starred for Liverpool?|Sadio Mané
+Algerian winger who won the Premier League with Leicester?|Mahrez
+Moroccan right-back at PSG?|Hakimi
+Moroccan goalkeeper at the 2022 World Cup?|Bounou
+Coach who led Morocco to the 2022 World Cup semis?|Regragui
+Ghanaian legend, father of André and Jordan Ayew?|Abedi Pele
+Ghanaian midfielder called "The Bison"?|Essien
+Ghana's all-time top scorer?|Asamoah Gyan
+Cameroonian who danced at the corner flag at Italia 90?|Roger Milla
+Ivorian midfielder, four-time African Player of the Year?|Yaya Touré
+Club with the most CAF Champions League titles?|Al Ahly
+Congolese club that reached the 2010 Club World Cup final?|TP Mazembe
+City where Cameroon won Olympic football gold in 2000?|Sydney
+Ethiopian distance legend with 27 world records?|Gebrselassie
+Ethiopian who held the 5000m and 10000m world records for 15 years?|Bekele
+Ethiopian "Baby-Faced Destroyer" of distance running?|Tirunesh Dibaba
+Kenyan 1500m queen with three Olympic golds?|Faith Kipyegon
+Kenyan 800m world record holder?|Rudisha
+South African 800m double Olympic champion?|Semenya
+South African 400m world record holder?|Van Niekerk
+Moroccan mile world record holder?|El Guerrouj
+Kenyan marathon record holder who died in 2024?|Kiptum
+Kenyan sprinter, Africa's fastest man over 100m?|Omanyala
+Kenyan javelin champion who learned from YouTube?|Julius Yego
+Nickname of South Africa's rugby team?|Springboks
+How many Rugby World Cups have South Africa won (as of 2023)?|4
+First Black captain of the Springboks?|Siya Kolisi
+Year South Africa won the Rugby World Cup at home?|1995
+Film about Mandela and the 1995 Rugby World Cup?|Invictus
+Nickname of South Africa's cricket team?|Proteas
+Congolese NBA star famous for wagging his finger?|Mutombo
+Cameroonian NBA MVP of the Philadelphia 76ers?|Embiid
+Cameroonian NBA champion with the Toronto Raptors?|Siakam
+South Sudanese NBA giant, 7 feet 7 inches tall?|Manute Bol
+Cameroonian former UFC heavyweight champion?|Ngannou
+1974 Ali vs Foreman fight in Kinshasa?|Rumble in the Jungle
+South African golfer called "The Big Easy"?|Ernie Els
+South African golfer with nine majors?|Gary Player
+Tunisian tennis star, "Minister of Happiness"?|Ons Jabeur
+Zimbabwean swimmer elected IOC president in 2025?|Kirsty Coventry
+Eritrean cyclist who won Tour de France stages in 2024?|Biniam Girmay
+Kenyan actress who won an Oscar for "12 Years a Slave"?|Lupita Nyong'o
+Fictional African nation in "Black Panther"?|Wakanda
+South African actress who won an Oscar for "Monster"?|Charlize Theron
+Beninese actor in "Gladiator" and "Blood Diamond"?|Djimon Hounsou
+South African film that won the 2006 Oscar?|Tsotsi
+Sci-fi film about aliens in Johannesburg?|District 9
+Film about a Kigali hotel manager in 1994?|Hotel Rwanda
+1985 film about Karen Blixen in Kenya?|Out of Africa
+Disney film about a Ugandan chess prodigy?|Queen of Katwe
+1992 musical about the Soweto student uprising?|Sarafina
+Big African film festival held in Ouagadougou?|FESPACO
+Author of "Cry, the Beloved Country"?|Alan Paton
+Zimbabwean author of "Nervous Conditions"?|Tsitsi Dangarembga
+Senegal's poet-president?|Senghor
+Black pride literary movement Senghor helped found?|Négritude
+Ghanaian sculptor famous for bottle-cap tapestries?|El Anatsui
+South African spiced mince bake?|Bobotie
+Durban curry in a hollow bread loaf?|Bunny Chow
+South African word for a barbecue?|Braai
+Stiff maize porridge in Kenya?|Ugali
+Kenyan grilled meat?|Nyama Choma
+Flatbread popular in East Africa?|Chapati
+Spiced rice of the Swahili coast?|Pilau
+Moroccan clay-pot stew?|Tagine
+Tunisian chilli paste?|Harissa
+Eggs poached in tomato sauce from North Africa?|Shakshuka
+Egypt's national dish of rice, lentils and pasta?|Koshari
+Senegal's national fish and rice dish?|Thieboudienne
+Senegalese chicken in onion-lemon sauce?|Yassa
+West African peanut stew?|Mafé
+Pounded cassava and plantain dough in Ghana?|Fufu
+Ghanaian fermented corn and cassava dough?|Banku
+Ghanaian spicy fried plantain cubes?|Kelewele
+Ghanaian rice and beans dish?|Waakye
+Ghanaian bean stew with fried plantain?|Red Red
+Ethiopian spicy chicken stew?|Doro Wat
+Ethiopian chilli spice mix?|Berbere
+Fiery chilli made famous by Mozambique?|Piri Piri
+Ugandan cooked green bananas?|Matoke
+Ugandan street snack of chapati rolled with eggs?|Rolex
+Sweet green drink served everywhere in Morocco?|Mint Tea
+West African hibiscus drink?|Bissap
+South African cream liqueur from the marula fruit?|Amarula
+Largest land animal?|African Elephant
+Lion, leopard, elephant, buffalo and rhino together?|Big Five
+Tallest animal?|Giraffe
+Congolese forest animal related to the giraffe?|Okapi
+Large African animal that kills the most people?|Hippopotamus
+Rwanda's famous endangered ape?|Mountain Gorilla
+Tanzanian park where Jane Goodall studied chimps?|Gombe
+Small Kalahari animal that stands on guard?|Meerkat
+Animal that makes up most of the great migration?|Wildebeest
+Striped horse of the savannah?|Zebra
+Kenyan lake famous for pink flamingos?|Lake Nakuru
+Prehistoric-looking bird with a giant bill?|Shoebill
+Africa's largest reptile?|Nile Crocodile
+Africa's fastest and most feared snake?|Black Mamba
+Grey parrot famous for talking?|African Grey
+Fly that spreads sleeping sickness?|Tsetse Fly
+Scaly mammal that rolls into a ball?|Pangolin
+Wild pig from "The Lion King"?|Warthog
+Animal famous for its "laugh"?|Hyena
+Spotted wild dog also called the "painted wolf"?|African Wild Dog
+Tiny desert fox with huge ears?|Fennec Fox
+"Ship of the desert"?|Camel
+"Living fossil" fish found off the Comoros?|Coelacanth
+Bird you can see at Boulders Beach, Cape Town?|African Penguin
+Most spoken home language in South Africa?|isiZulu
+Mandela's first language, with clicks?|isiXhosa
+South African language that grew from Dutch?|Afrikaans
+Most spoken language in northern Nigeria and Niger?|Hausa
+Most spoken language in Africa overall?|Arabic
+European language official in the most African countries?|French
+Official language of Angola and Mozambique?|Portuguese
+Main language of Senegal?|Wolof
+Language of the Congo river and Congolese music?|Lingala
+Most spoken Akan language in Ghana?|Twi
+How many official languages does South Africa have?|12
+Moroccan town painted blue?|Chefchaouen
+Moroccan city of the Jemaa el-Fnaa square?|Marrakech
+Moroccan city with the world's oldest university?|Fes
+Ghanaian castle used in the slave trade, on the coast?|Cape Coast Castle
+Ghana's oldest European-built castle, from 1482?|Elmina
+South African casino resort in North West?|Sun City
+Pink lake near Dakar?|Lake Retba
+Kenyan park famous for man-eating lions in 1898?|Tsavo
+Kenyan island town with old Swahili houses?|Lamu
+Old town of Zanzibar City?|Stone Town
+Ghana's 2019 invitation to the African diaspora?|Year of Return
+Date of Africa Day?|May 25
+Africa's continent-wide free trade area?|AfCFTA
+West African economic bloc?|ECOWAS
+Southern African economic bloc?|SADC
+East African economic bloc?|EAC
+Alliance formed by Mali, Burkina Faso and Niger?|AES
+Virus named after a river in DR Congo?|Ebola
+Kenyan mobile money service?|M-Pesa
+Tree-planting project across the Sahel?|Great Green Wall
+Africa's rank among continents by size?|Second
+Ivory Coast is the world's top producer of…?|Cocoa
+Morocco co-hosts the 2030 World Cup with Spain and…?|Portugal
+Ethiopian runner who won the 2024 Olympic marathon?|Tamirat Tola
+Moroccan who won steeplechase gold at Tokyo and Paris?|Soufiane El Bakkali
+Botswana sprinter who won 200m gold at Paris 2024?|Letsile Tebogo
+South African city called "Jozi" or "Egoli"?|Johannesburg
+Kenya's second city on the coast?|Mombasa
+Tanzania's biggest city?|Dar es Salaam
+Morocco's biggest city?|Casablanca
+Egypt's Mediterranean port city in the Delta?|Port Said
+Ghanaian city that is home to the Asante king?|Kumasi
+Title of the Asante king?|Asantehene
+Title of the Swazi king?|Ngwenyama
+`,
+WD: `
+Largest ocean on Earth?|Pacific
+Tallest mountain in the world?|Everest
+Largest country by area?|Russia
+Most populous country in the world?|India
+Capital of France?|Paris
+Capital of Japan?|Tokyo
+Capital of Brazil?|Brasília
+Capital of Australia?|Canberra
+Capital of Canada?|Ottawa
+Planet known as the Red Planet?|Mars
+Largest planet in our solar system?|Jupiter
+Star closest to Earth?|Sun
+Chemical symbol for gold?|Au
+Chemical formula for water?|H2O
+Hardest natural substance?|Diamond
+How many continents are there?|7
+Players per team on a football pitch?|11
+Country with the most World Cup titles?|Brazil
+Who won the 2022 World Cup?|Argentina
+Footballer with 8 Ballon d'Or awards?|Messi
+Portuguese star known as CR7?|Ronaldo
+Jamaican sprinter, fastest man ever?|Usain Bolt
+Tennis Grand Slam played on grass?|Wimbledon
+City hosting the 2028 Summer Olympics?|Los Angeles
+Inventor of the telephone?|Bell
+Scientist behind the theory of relativity?|Einstein
+Who painted the Mona Lisa?|Da Vinci
+First person to walk on the Moon?|Armstrong
+Year humans first landed on the Moon?|1969
+Who wrote "Romeo and Juliet"?|Shakespeare
+Singer known as the "King of Pop"?|Michael Jackson
+Band that sang "Hey Jude"?|Beatles
+Rapper married to Beyoncé?|Jay-Z
+Singer of "Shape of You"?|Ed Sheeran
+Highest-grossing film of all time?|Avatar
+Boy wizard of Hogwarts?|Harry Potter
+Co-founder of Microsoft?|Gates
+Founder of Facebook?|Zuckerberg
+CEO of Tesla and SpaceX?|Musk
+Company that makes the iPhone?|Apple
+Short-video app owned by ByteDance?|TikTok
+World's largest rainforest?|Amazon
+Country shaped like a boot?|Italy
+Famous iron tower in Paris?|Eiffel
+Ancient wall that stretches across China?|Great Wall
+Currency of the United Kingdom?|Pound
+Currency of Japan?|Yen
+Currency used by most EU countries?|Euro
+Year World War II ended?|1945
+Year the Berlin Wall fell?|1989
+Global body headquartered in New York, founded 1945?|United Nations
+Largest animal ever?|Blue Whale
+Fastest land animal?|Cheetah
+Largest bird, which cannot fly?|Ostrich
+Number of bones in an adult human?|206
+Organ that pumps blood?|Heart
+Gas that plants absorb from the air?|Carbon Dioxide
+Boiling point of water in °C?|100
+Days in a leap year?|366
+Longest-reigning British monarch?|Elizabeth II
+Smallest country in the world?|Vatican
+"Land of the Rising Sun"?|Japan
+Language with the most native speakers?|Mandarin
+Sport Michael Jordan played?|Basketball
+F1 driver with 7 world titles, from Britain?|Hamilton
+Norwegian chess world champion?|Carlsen
+Largest desert overall (a cold desert)?|Antarctica
+Inventor famous for the light bulb?|Edison
+Speed of light, roughly, in km per second?|300,000
+First female Prime Minister of the UK?|Thatcher
+US President from 2009 to 2017?|Obama
+Roman city buried by Mount Vesuvius?|Pompeii
+South America's great mountain range?|Andes
+Country that is also a continent?|Australia
+Capital of the United States?|Washington, D.C.
+Capital of the United Kingdom?|London
+Capital of Germany?|Berlin
+Capital of Italy?|Rome
+Capital of Spain?|Madrid
+Capital of Portugal?|Lisbon
+Capital of the Netherlands?|Amsterdam
+Capital of Belgium, home of the EU?|Brussels
+Capital of Russia?|Moscow
+Capital of Ukraine?|Kyiv
+Capital of Greece?|Athens
+Capital of Turkey?|Ankara
+Capital of China?|Beijing
+Capital of India?|New Delhi
+Capital of South Korea?|Seoul
+Capital of Thailand?|Bangkok
+Capital of Saudi Arabia?|Riyadh
+Capital of the United Arab Emirates?|Abu Dhabi
+Capital of Qatar?|Doha
+Capital of Argentina?|Buenos Aires
+Capital of Mexico?|Mexico City
+Capital of Cuba?|Havana
+Capital of Jamaica?|Kingston
+Capital of New Zealand?|Wellington
+Capital of the Czech Republic?|Prague
+Second-largest ocean?|Atlantic
+Ocean between Africa and Australia?|Indian Ocean
+Deepest part of the world's oceans?|Mariana Trench
+Salty lake at the lowest point on land?|Dead Sea
+World's largest coral reef, off Australia?|Great Barrier Reef
+Japan's highest mountain?|Mount Fuji
+Mountain range across Switzerland, Austria and France?|Alps
+Mountain range that includes Everest?|Himalayas
+Mountain range in western North America?|Rockies
+Huge canyon carved by the Colorado River?|Grand Canyon
+Waterfalls on the USA–Canada border?|Niagara Falls
+Sacred river of India?|Ganges
+River that flows through London?|Thames
+River that flows through Paris?|Seine
+World's largest island?|Greenland
+"Land of Fire and Ice"?|Iceland
+Country with much of its land below sea level?|Netherlands
+Italian city built on canals?|Venice
+Canal that links the Atlantic and Pacific?|Panama Canal
+US state made of volcanic islands?|Hawaii
+Atlantic area where ships and planes "vanish"?|Bermuda Triangle
+Imaginary line around the middle of the Earth?|Equator
+Country with the longest coastline?|Canada
+Most populous country before 2023?|China
+How many states are in the USA?|50
+Largest US state?|Alaska
+Giant red rock in central Australia?|Uluru
+Pacific island with giant stone heads?|Easter Island
+Inca city high in the Andes of Peru?|Machu Picchu
+Jordanian city carved into pink rock?|Petra
+White marble tomb in Agra, India?|Taj Mahal
+Ancient Roman arena?|Colosseum
+City of the Christ the Redeemer statue?|Rio de Janeiro
+Mayan pyramid city in Mexico, a New Wonder?|Chichén Itzá
+Prehistoric stone circle in England?|Stonehenge
+Famous clock tower bell in London?|Big Ben
+Building with sail-shaped roofs in Australia?|Sydney Opera House
+World's tallest building, in Dubai?|Burj Khalifa
+Italian city with a leaning tower?|Pisa
+City of the Golden Gate Bridge?|San Francisco
+City of Times Square and the Statue of Liberty?|New York
+Giant temple complex in Cambodia?|Angkor Wat
+Ancient hilltop citadel in Athens?|Acropolis
+Old imperial palace in Beijing?|Forbidden City
+US mountain carved with four presidents' faces?|Mount Rushmore
+Spanish city of the Sagrada Família?|Barcelona
+Paris museum where the Mona Lisa hangs?|Louvre
+London home of the British monarch?|Buckingham Palace
+Holiest city in Islam?|Mecca
+Gas we need to breathe to live?|Oxygen
+Gas that makes up most of the air?|Nitrogen
+Metal with the symbol Fe?|Iron
+Lightest element?|Hydrogen
+Gas that makes balloons float?|Helium
+"Powerhouse of the cell"?|Mitochondria
+Largest organ of the human body?|Skin
+Longest bone in the human body?|Femur
+Blood type called the universal donor?|O negative
+Hormone that controls blood sugar?|Insulin
+Scientist who discovered penicillin?|Fleming
+Scientist inspired by a falling apple?|Isaac Newton
+Scientist behind the theory of evolution?|Darwin
+Scientist who won Nobel Prizes in physics and chemistry?|Marie Curie
+In E=mc², what does "c" stand for?|Speed of light
+Unit of power, named after a steam engineer?|Watt
+Water freezes at what temperature in Fahrenheit?|32°F
+Process plants use to make food from sunlight?|Photosynthesis
+Green pigment in plants?|Chlorophyll
+How many colours are in a rainbow?|Seven colours
+Vitamin your skin makes from sunlight?|Vitamin D
+Insect that spreads malaria?|Mosquito
+How many chambers does the human heart have?|Four chambers
+Element that diamonds and graphite are made of?|Carbon
+The ozone layer protects us from…?|UV rays
+Largest internal organ in the body?|Liver
+Organs you breathe with?|Lungs
+Organs that filter your blood?|Kidneys
+Theory of how the universe began?|Big Bang
+Region of space where not even light escapes?|Black hole
+A light-year measures…?|Distance
+Closest planet to the Sun?|Mercury
+Hottest planet in the solar system?|Venus
+Planet famous for its rings?|Saturn
+Farthest planet from the Sun?|Neptune
+Former planet now called a dwarf planet?|Pluto
+Mission that first landed people on the Moon?|Apollo 11
+First human in space, 1961?|Gagarin
+First artificial satellite, 1957?|Sputnik
+Space station orbiting Earth since 1998?|ISS
+Space telescope launched in 1990?|Hubble
+Space telescope launched in 2021?|James Webb
+Our home galaxy?|Milky Way
+US space agency?|NASA
+How many planets are in our solar system?|8
+Second man on the Moon?|Buzz Aldrin
+Earth's only natural satellite?|Moon
+Year World War I began?|1914
+US naval base attacked by Japan in 1941?|Pearl Harbor
+Allied invasion of Normandy in 1944?|D-Day
+First city hit by an atomic bomb?|Hiroshima
+Nazi dictator of Germany?|Hitler
+British Prime Minister during most of WWII?|Churchill
+US President during most of WWII?|Roosevelt
+Soviet leader during WWII?|Stalin
+Year the Titanic sank?|1912
+"Unsinkable" ship that hit an iceberg in 1912?|RMS Titanic
+Battle where Napoleon was finally defeated?|Waterloo
+French emperor exiled to St Helena?|Napoleon
+Year of the US Declaration of Independence?|1776
+First President of the United States?|George Washington
+US President who ended slavery and was assassinated?|Lincoln
+US President assassinated in Dallas in 1963?|JFK
+Leader who gave the "I Have a Dream" speech?|Martin Luther King Jr.
+Woman who refused to give up her bus seat in 1955?|Rosa Parks
+Leader of India's non-violent independence movement?|Gandhi
+Nun who cared for the poor in Kolkata?|Mother Teresa
+Year Columbus reached the Americas?|1492
+Explorer who reached the Americas in 1492?|Columbus
+Explorer whose expedition first sailed around the world?|Magellan
+Portuguese explorer who first sailed to India around Africa?|Vasco da Gama
+Venetian who travelled to China in the 1200s?|Marco Polo
+Founder of the Mongol Empire?|Genghis Khan
+Roman leader killed on the Ides of March?|Julius Caesar
+Greek king who conquered Persia and Egypt?|Alexander the Great
+USA's rival superpower in the Cold War?|Soviet Union
+Nuclear disaster in Ukraine in 1986?|Chernobyl
+Year of the September 11 attacks?|2001
+Year euro notes and coins came into use?|2002
+Name for the UK leaving the European Union?|Brexit
+Year COVID-19 was declared a pandemic?|2020
+Country where the Industrial Revolution began?|Britain
+Italian city where the Renaissance began?|Florence
+Plague that killed millions in the 1300s?|Black Death
+King crowned in Britain in 2023?|Charles III
+English king with six wives?|Henry VIII
+Girl whose wartime diary was hidden in Amsterdam?|Anne Frank
+Swedish inventor of dynamite who founded the Nobel Prizes?|Alfred Nobel
+American pope elected in 2025?|Leo XIV
+US President who began a second term in 2025?|Trump
+UK Prime Minister elected in 2024?|Starmer
+Long-time president of Russia?|Putin
+Leader of China since 2012?|Xi Jinping
+Brothers who flew the first aeroplane in 1903?|Wright brothers
+Inventor of the printing press?|Gutenberg
+Inventor of the World Wide Web?|Tim Berners-Lee
+Co-founder of Apple who introduced the iPhone?|Steve Jobs
+Founder of Amazon?|Bezos
+Search engine founded by Larry Page and Sergey Brin?|Google
+Inventor of AC electricity whose name is on a car brand?|Nikola Tesla
+Astronomer who improved the telescope and studied Jupiter?|Galileo
+British physicist who wrote "A Brief History of Time"?|Hawking
+Codebreaker called the father of computer science?|Alan Turing
+Greek with a famous theorem about triangles?|Pythagoras
+"Lady with the Lamp" nurse?|Florence Nightingale
+American who mass-produced the Model T?|Henry Ford
+Creator of Mickey Mouse?|Walt Disney
+CEO of OpenAI?|Sam Altman
+Company that made ChatGPT?|OpenAI
+American talk-show queen?|Oprah
+Youngest-ever Nobel Peace Prize winner?|Malala
+Country that hosted the first World Cup in 1930?|Uruguay
+Brazilian legend who won three World Cups?|Pelé
+Argentine who scored the "Hand of God" goal?|Maradona
+French star sent off for a headbutt in the 2006 final?|Zidane
+French striker who scored a hat-trick in the 2022 final?|Mbappé
+Norwegian goal machine at Manchester City?|Haaland
+Barcelona teen star who won Euro 2024 with Spain?|Lamine Yamal
+Club with the most Champions League titles?|Real Madrid
+Paris club that won the 2025 Champions League?|PSG
+Premier League champions in 2024–25?|Liverpool
+Manchester United's legendary Scottish manager?|Alex Ferguson
+Manager of Manchester City since 2016?|Guardiola
+Country that won Euro 2024?|Spain
+Ballon d'Or winner in 2025?|Dembélé
+Chicago Bulls legend with six NBA titles?|Michael Jordan
+NBA's all-time leading scorer?|LeBron James
+Lakers legend who died in a 2020 helicopter crash?|Kobe Bryant
+Warriors star famous for three-pointers?|Stephen Curry
+Tennis star with 23 Grand Slam titles?|Serena Williams
+Tennis player with 24 Grand Slam titles?|Djokovic
+Swiss tennis legend with 20 Grand Slams?|Federer
+"King of Clay" with 14 French Open titles?|Nadal
+Grand Slam played at Roland Garros?|French Open
+Spanish tennis star born in 2003?|Alcaraz
+Golfer with 15 majors, nicknamed "Tiger"?|Tiger Woods
+Golf major where winners get a green jacket?|The Masters
+Boxer who said "float like a butterfly, sting like a bee"?|Muhammad Ali
+"Iron" heavyweight champion of the late 1980s?|Mike Tyson
+Unbeaten boxer with a 50–0 record?|Mayweather
+Dutch F1 driver with four straight world titles?|Verstappen
+German F1 driver with seven titles?|Schumacher
+Italian F1 team with the prancing horse?|Ferrari
+Indian cricketer called the "Little Master"?|Tendulkar
+Swimmer with 23 Olympic gold medals?|Michael Phelps
+American gymnastics superstar?|Simone Biles
+How many rings are on the Olympic flag?|Five rings
+Final game of American football's NFL season?|Super Bowl
+New Zealand rugby team famous for the haka?|All Blacks
+Famous three-week bicycle race in France?|Tour de France
+Zero in tennis?|Love
+Length of a football match in minutes?|90
+Singer with the most Grammy wins ever?|Beyoncé
+Singer of the record-breaking "Eras Tour"?|Taylor Swift
+"King of Rock 'n' Roll"?|Elvis Presley
+"Queen of Pop"?|Madonna
+Jamaican reggae legend?|Bob Marley
+Singer of "I Will Always Love You"?|Whitney Houston
+Singer of "All I Want for Christmas Is You"?|Mariah Carey
+Singer of "Hello" and "Someone Like You"?|Adele
+Barbadian singer of "Umbrella"?|Rihanna
+Canadian rapper of "God's Plan"?|Drake
+Rapper of "Lose Yourself"?|Eminem
+Rapper who headlined the 2025 Super Bowl halftime show?|Kendrick Lamar
+Singer of "Blinding Lights"?|The Weeknd
+Singer of "Uptown Funk"?|Bruno Mars
+Canadian singer discovered on YouTube, "Baby"?|Justin Bieber
+Singer of the "Titanic" song "My Heart Will Go On"?|Celine Dion
+Band behind "Bohemian Rhapsody"?|Queen
+Swedish band of "Dancing Queen"?|ABBA
+Biggest K-pop boy band?|BTS
+Biggest K-pop girl group?|Blackpink
+PSY's viral 2012 hit?|Gangnam Style
+Luis Fonsi's 2017 Spanish hit?|Despacito
+Puerto Rican star of reggaeton?|Bad Bunny
+Colombian singer of "Hips Don't Lie"?|Shakira
+Singer of "Poker Face"?|Lady Gaga
+Singer of "Bad Guy"?|Billie Eilish
+Singer of "Levitating"?|Dua Lipa
+British band of "Yellow" and "Viva La Vida"?|Coldplay
+Austrian composer who started writing music at age 5?|Mozart
+Composer who went deaf but kept composing?|Beethoven
+Rapper of "California Love", killed in 1996?|Tupac
+Rapper from Long Beach of "Drop It Like It's Hot"?|Snoop Dogg
+Rapper of "Gold Digger"?|Kanye West
+Queen of rap of "Super Bass"?|Nicki Minaj
+Biggest award in the music industry?|Grammy
+How many keys on a standard piano?|88
+How many strings on a standard guitar?|Six strings
+Swedish music streaming app?|Spotify
+Director of "Titanic" and "Avatar"?|James Cameron
+Star of "Titanic" who won an Oscar for "The Revenant"?|Leonardo DiCaprio
+Actor who played Iron Man?|Robert Downey Jr.
+Actor who played Black Panther?|Chadwick Boseman
+Spider-Man's real name?|Peter Parker
+Batman's city?|Gotham
+Superman's home planet?|Krypton
+Spy with the code number 007?|James Bond
+Luke Skywalker's father in "Star Wars"?|Darth Vader
+Hobbit who carries the Ring to Mordor?|Frodo
+Film about a dinosaur theme park?|Jurassic Park
+1972 film about the Corleone family?|The Godfather
+Best Picture Oscar winner of 2024 about the atomic bomb?|Oppenheimer
+2023 film about a famous doll?|Barbie
+Golden statue given at the Academy Awards?|Oscar
+India's Hindi film industry?|Bollywood
+Bollywood's "King Khan"?|Shah Rukh Khan
+Korean Netflix series about deadly children's games?|Squid Game
+Spanish Netflix series about robbing the Royal Mint?|Money Heist
+TV series about the Iron Throne?|Game of Thrones
+Sitcom about six friends in New York?|Friends
+Cartoon family with Homer and Bart?|The Simpsons
+Cartoon cat and mouse?|Tom and Jerry
+Disney's most famous mouse?|Mickey Mouse
+Queen with ice powers in "Frozen"?|Elsa
+Green ogre who lives in a swamp?|Shrek
+Cowboy toy in "Toy Story"?|Woody
+Clownfish who gets lost in a Pixar film?|Nemo
+Lion cub who becomes king?|Simba
+Film where Kevin is left behind at Christmas?|Home Alone
+Star of the "Fast & Furious" films as Dom Toretto?|Vin Diesel
+Wrestler-turned-actor called "The Rock"?|Dwayne Johnson
+Star of the "Mission: Impossible" films?|Tom Cruise
+Actor who was the "Fresh Prince of Bel-Air"?|Will Smith
+Streaming service with the big red "N"?|Netflix
+Video site owned by Google?|YouTube
+Director of "Jaws" and "E.T."?|Spielberg
+Director of "Inception" and "Oppenheimer"?|Christopher Nolan
+Netflix series about kids in Hawkins, Indiana?|Stranger Things
+TV series about chemistry teacher Walter White?|Breaking Bad
+Detective who lives at 221B Baker Street?|Sherlock Holmes
+Rowan Atkinson's silent comic character?|Mr. Bean
+Yellow electric Pokémon?|Pikachu
+Nintendo's famous plumber?|Mario
+Video game of building with blocks?|Minecraft
+Battle royale game by Epic Games?|Fortnite
+Company that makes PlayStation?|Sony
+Company that makes the Switch console?|Nintendo
+Google's phone operating system?|Android
+Microsoft's computer operating system?|Windows
+Company that owns WhatsApp and Instagram?|Meta
+Photo-sharing app owned by Meta?|Instagram
+New name of Twitter since 2023?|X
+South Korean maker of Galaxy phones?|Samsung
+World's biggest carmaker, from Japan?|Toyota
+World's most famous soft drink?|Coca-Cola
+Fast-food chain with golden arches?|McDonald's
+Sports brand with a "swoosh"?|Nike
+Sports brand with three stripes?|Adidas
+Swedish flat-pack furniture store?|IKEA
+Mysterious creator of Bitcoin?|Satoshi Nakamoto
+World's first cryptocurrency?|Bitcoin
+Free online encyclopedia anyone can edit?|Wikipedia
+What does "LOL" stand for?|Laugh out loud
+Ride-hailing app founded in San Francisco?|Uber
+App for renting people's homes for holidays?|Airbnb
+Coffee chain with a green mermaid logo?|Starbucks
+Japanese dish of vinegared rice and raw fish?|Sushi
+Mexican folded tortillas with filling?|Tacos
+French flaky crescent pastry?|Croissant
+Spanish rice dish from Valencia?|Paella
+Korean spicy fermented cabbage?|Kimchi
+British dish of fried fish with fries?|Fish and chips
+Thai stir-fried rice noodles?|Pad Thai
+Middle Eastern chickpea dip?|Hummus
+Middle Eastern sliced meat wrap?|Shawarma
+Most-drunk drink in the world after water?|Tea
+Sweet made from cocoa beans?|Chocolate
+Mexican spirit made from blue agave?|Tequila
+Irish dark stout?|Guinness
+Fruit used to make guacamole?|Avocado
+Italian dish with tomato and cheese on a flat base?|Pizza
+Black-and-white bear that eats bamboo?|Giant Panda
+Australian animal that hops with a pouch?|Kangaroo
+Australian animal that eats eucalyptus leaves?|Koala
+Biggest penguin, living in Antarctica?|Emperor Penguin
+White bear of the Arctic?|Polar Bear
+National bird of the USA?|Bald Eagle
+Smart sea mammal that uses clicks to talk?|Dolphin
+Sea animal with three hearts and eight arms?|Octopus
+World's slowest mammal?|Sloth
+World's fastest bird when diving?|Peregrine Falcon
+Only bird that can fly backwards?|Hummingbird
+Largest wild cat?|Tiger
+World's largest lizard, from Indonesia?|Komodo Dragon
+How many legs does a spider have?|Eight legs
+Only mammal that can truly fly?|Bat
+"Man's best friend"?|Dog
+Lizard that changes colour?|Chameleon
+Shark from the film "Jaws"?|Great White Shark
+Sea creature with no brain or heart?|Jellyfish
+Sweet food made by bees?|Honey
+Insect a caterpillar turns into?|Butterfly
+Animal that starts life as a tadpole?|Frog
+Dinosaur king called "tyrant lizard"?|T-Rex
+Currency of the USA?|Dollar
+Currency of India?|Indian Rupee
+Currency of China?|Yuan
+Currency of Russia?|Ruble
+Currency of Brazil?|Real
+Currency of Switzerland?|Swiss Franc
+Official language of Brazil?|Portuguese
+World's most widely spoken language overall?|English
+Most spoken language in India?|Hindi
+Morse code distress signal?|SOS
+Roman numeral X equals…?|Ten
+How many in a dozen?|12
+Day added in a leap year?|29 February
+Author of the "Harry Potter" books?|J.K. Rowling
+Author of "1984" and "Animal Farm"?|George Orwell
+Author of "Oliver Twist"?|Charles Dickens
+Author of "Pride and Prejudice"?|Jane Austen
+Author of "The Lord of the Rings"?|Tolkien
+Ancient Greek poet of "The Odyssey"?|Homer
+Author of "Don Quixote"?|Cervantes
+Russian author of "War and Peace"?|Tolstoy
+Author of "The Adventures of Tom Sawyer"?|Mark Twain
+"Queen of Crime" who created Hercule Poirot?|Agatha Christie
+Author of "The Old Man and the Sea"?|Hemingway
+Shakespeare's Prince of Denmark?|Hamlet
+Spanish painter of "Guernica"?|Picasso
+Dutch painter of "The Starry Night"?|Van Gogh
+Artist who painted the Sistine Chapel ceiling?|Michelangelo
+Norwegian painter of "The Scream"?|Edvard Munch
+Mexican painter famous for self-portraits?|Frida Kahlo
+French painter of water lilies?|Monet
+Pop artist of soup cans and Marilyn prints?|Andy Warhol
+Secret British street artist?|Banksy
+Creator of Sherlock Holmes?|Arthur Conan Doyle
+Brazilian author of "The Alchemist"?|Paulo Coelho
+Colombian author of "One Hundred Years of Solitude"?|García Márquez
+Italian poet of "The Inferno"?|Dante
+Country that gifted the Statue of Liberty to the USA?|France
+Countries co-hosting the 2026 World Cup?|USA, Canada, Mexico
+How many players in a basketball team on court?|Five players
+Country famous for the Northern Lights and fjords?|Norway
+Holy book of Islam?|Quran
+Holy book of Christianity?|Bible
+Hindu festival of lights?|Diwali
+Chinese New Year animal for 2026?|Horse
+Festival of colours celebrated in India?|Holi
+Brazilian festival with samba parades?|Carnival
+Muslim month of fasting?|Ramadan
+US holiday with turkey in November?|Thanksgiving
+Japanese art of folding paper?|Origami
+Japanese martial art meaning "empty hand"?|Karate
+Chinese martial arts made famous by Bruce Lee?|Kung fu
+Board game with kings, queens and pawns?|Chess
+Number puzzle on a 9×9 grid?|Sudoku
+Word game with letter tiles on a board?|Scrabble
+Puzzle cube invented in Hungary?|Rubik's Cube
+Desert city famous for casinos?|Las Vegas
+`
+};
+const BANKS = {};
+for (const k in BANK_TEXT) BANKS[k] = BANK_TEXT[k].trim().split('\n').map(l => l.split('|').map(x => x.trim()));
+
+/* ===================== ENGINE ===================== */
+const LETTERS=['B','L','A','Z','E'];
+const CATS={NG:'Nigeria',AF:'Africa',WD:'World',MX:'Mixed'};
+const PATTERNS={line:'Any line',corners:'Four corners',full:'Full house'};
+const ID_RE=/^(NG|AF|WD|MX)-\d{4}$/;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function hash(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rngFrom(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const letterOf=n=>LETTERS[Math.floor((n-1)/15)];
+
+/* Game ID -> its fixed 75 questions (drawn from the 500-question bank), index 0 = number 1 */
+function pick(bank,n,rnd,seen){
+  const out=[];
+  for(const qa of shuffle(bank.slice(),rnd)){
+    if(out.length>=n)break;
+    const key=qa[1].toLowerCase();
+    if(seen.has(key))continue;
+    seen.add(key);out.push(qa);
+  }
+  return out;
+}
+function gameQuestions(gameId){
+  const cat=gameId.slice(0,2), rnd=rngFrom(hash(gameId)), seen=new Set();
+  const pool = cat==='MX'
+    ? [...pick(BANKS.NG,25,rnd,seen),...pick(BANKS.AF,25,rnd,seen),...pick(BANKS.WD,25,rnd,seen)]
+    : pick(BANKS[cat],75,rnd,seen);
+  return shuffle(pool,rnd);
+}
+/* Card = 5x5 grid of numbers (0 = free), rebuilt from Game ID + card number */
+function makeCard(gameId,no){
+  const rnd=rngFrom(hash(gameId+'#'+no)), grid=[[],[],[],[],[]];
+  for(let c=0;c<5;c++){
+    const nums=shuffle(range(c*15+1,c*15+15),rnd).slice(0,5);
+    for(let r=0;r<5;r++)grid[r][c]=nums[r];
+  }
+  grid[2][2]=0;return grid;
+}
+function cardId(gameId,no){return gameId+'-'+String(no).padStart(3,'0')}
+
+function checkWin(grid,called,pattern){
+  const m=grid.map(r=>r.map(n=>n===0||called.has(n)));
+  const all=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)all.push([r,c]);
+  const ok=cells=>cells.every(([r,c])=>m[r][c]);
+  let sets=[];
+  if(pattern==='line'){
+    for(let i=0;i<5;i++){sets.push(range(0,4).map(c=>[i,c]));sets.push(range(0,4).map(r=>[r,i]))}
+    sets.push(range(0,4).map(i=>[i,i]));sets.push(range(0,4).map(i=>[i,4-i]));
+  } else if(pattern==='corners') sets=[[[0,0],[0,4],[4,0],[4,4]]];
+  else sets=[all];
+  const hit=sets.find(ok);
+  return {win:!!hit,cells:hit||[],marks:m,count:all.filter(([r,c])=>m[r][c]).length};
+}
+
+/* ===================== STATE ===================== */
+function newId(cat){return cat+'-'+(1000+Math.floor(Math.random()*9000))}
+function load(){try{const s=JSON.parse(localStorage.getItem('blazebingo'));if(s&&ID_RE.test(s.gameId))return s}catch(e){}return null}
+function save(){try{localStorage.setItem('blazebingo',JSON.stringify(S))}catch(e){}}
+let S=load()||{gameId:newId('NG'),venue:'Blaze',pattern:'line',order:[],pos:-1,revealed:false};
+let QS=gameQuestions(S.gameId);
+let pvNo=1;
+if(!S.order.length)S.order=shuffle(range(1,75),Math.random);
+
+function setGame(id){
+  S.gameId=id;S.order=shuffle(range(1,75),Math.random);S.pos=-1;S.revealed=false;
+  QS=gameQuestions(id);pvNo=1;save();renderAll();
+}
+const called=()=>new Set(S.order.slice(0,S.pos+1));
+
+/* ===================== RENDER ===================== */
+function sizeClass(t){return t.length>14?'s2':t.length>9?'s1':''}
+function cardHTML(no,opts={}){
+  const grid=makeCard(S.gameId,no);
+  const marks=opts.marks, win=new Set((opts.win||[]).map(([r,c])=>r+','+c));
+  let h='<div class="pcard"><div class="ph"><b>BLAZE BINGO</b><span>'+esc(S.venue||CATS[S.gameId.slice(0,2)]+' edition')+'</span></div><div class="pgrid">';
+  LETTERS.forEach(l=>h+='<div class="hl">'+l+'</div>');
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+    const n=grid[r][c];
+    let cls='cell'+(n===0?' free':'')+(win.has(r+','+c)?' win':marks&&marks[r][c]&&n!==0?' mk':'');
+    if(n===0)h+='<div class="'+cls+'"><span>BLAZE<br>FREE</span></div>';
+    else{const a=QS[n-1][1];h+='<div class="'+cls+'"><i>'+n+'</i><span class="'+sizeClass(a)+'">'+esc(a)+'</span></div>'}
+  }
+  h+='</div><div class="pf"><span>'+CATS[S.gameId.slice(0,2)]+' · Game '+S.gameId+'</span><b>Card '+cardId(S.gameId,no)+'</b></div></div>';
+  return h;
+}
+function renderSetup(){
+  const cat=CATS[S.gameId.slice(0,2)];
+  $('#hdrId').textContent=S.gameId;$('#hdrCat').textContent=cat;
+  $('#curId').textContent=S.gameId;$('#curCat').textContent=cat;
+  $('#curVenue').textContent=S.venue||'—';
+  if(document.activeElement!==$('#venue'))$('#venue').value=S.venue;
+  $('#pvNo').textContent=pvNo;$('#preview').innerHTML=cardHTML(pvNo);
+}
+function renderCaller(){
+  const b=$('#board');let h='';
+  const cs=called(),cur=S.pos>=0?S.order[S.pos]:null;
+  for(let c=0;c<5;c++){h+='<div class="bl">'+LETTERS[c]+'</div>';
+    for(let n=c*15+1;n<=c*15+15;n++)h+='<div class="bn'+(n===cur?' cur':cs.has(n)?' c':'')+'">'+n+'</div>'}
+  b.innerHTML=h;
+  if(cur){
+    $('#ballL').textContent=letterOf(cur);$('#ballN').textContent=cur;
+    $('#qText').textContent=QS[cur-1][0];
+    const a=$('#aText');a.textContent=QS[cur-1][1];a.classList.toggle('hidden',!S.revealed);
+  } else {
+    $('#ballL').textContent='–';$('#ballN').textContent='?';
+    $('#qText').innerHTML='Press <kbd>Space</kbd> or “Next” to call the first number';
+    $('#aText').innerHTML='&nbsp;';
+  }
+  $('#counter').textContent=(S.pos+1)+' of 75 called · '+PATTERNS[S.pattern];
+  $('#lastfew').innerHTML=S.order.slice(Math.max(0,S.pos-5),S.pos).reverse().map(n=>'<span>'+letterOf(n)+' '+n+' · '+esc(QS[n-1][1])+'</span>').join('');
+  $('#pattern').value=S.pattern;
+}
+function renderQuestions(){
+  const k=$('#qCat').value, term=($('#qSearch').value||'').toLowerCase();
+  const rows=(k==='GAME'?QS.map((q,i)=>[letterOf(i+1)+' '+(i+1),q]):BANKS[k].map((q,i)=>[i+1,q]))
+    .filter(([,q])=>!term||(q[0]+' '+q[1]).toLowerCase().includes(term));
+  $('#qCount').textContent=rows.length+' shown';
+  $('#qTable').innerHTML='<tr><th>#</th><th>Question</th><th>Answer</th></tr>'+rows.map(([n,q])=>'<tr><td>'+n+'</td><td>'+esc(q[0])+'</td><td class="a">'+esc(q[1])+'</td></tr>').join('');
+}
+function renderAll(){renderSetup();renderCaller();renderQuestions()}
+
+/* ===================== ACTIONS ===================== */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab));
+});
+$('#venue').oninput=e=>{S.venue=e.target.value.slice(0,40);save();renderSetup()};
+$('#btnNew').onclick=()=>{
+  if(S.pos>=0&&!confirm('Start a brand-new game? Cards printed for '+S.gameId+' will not match the new game.'))return;
+  setGame(newId($('#newCat').value));
+  $('#setupMsg').className='msg ok';$('#setupMsg').textContent='New game '+S.gameId+' created. Print cards for it.';
+};
+$('#btnLoad').onclick=()=>{
+  const id=$('#loadId').value.trim().toUpperCase();
+  if(!ID_RE.test(id)){$('#setupMsg').className='msg err';$('#setupMsg').textContent='Game ID looks like NG-4821 (NG, AF, WD or MX, then 4 digits).';return}
+  setGame(id);$('#setupMsg').className='msg ok';$('#setupMsg').textContent='Loaded game '+id+'. Your printed cards will work.';
+};
+$('#pvPrev').onclick=()=>{pvNo=Math.max(1,pvNo-1);renderSetup()};
+$('#pvNext').onclick=()=>{pvNo++;renderSetup()};
+
+function doPrint(html){$('#printArea').innerHTML=html;setTimeout(()=>window.print(),50)}
+window.addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
+$('#btnPrintCards').onclick=()=>{
+  const n=Math.min(1000,Math.max(1,parseInt($('#cardCount').value)||1));
+  const from=Math.max(1,parseInt($('#cardFrom').value)||1);
+  let h='';
+  for(let i=0;i<n;i+=4){
+    h+='<div class="page">';
+    for(let j=i;j<Math.min(n,i+4);j++)h+=cardHTML(from+j);
+    h+='</div>';
+  }
+  doPrint(h);
+};
+$('#btnPrintSheet').onclick=()=>{
+  let h='<div class="sheet"><h1>Blaze Bingo · Host answer sheet</h1><p>Game <b>'+S.gameId+'</b> · '+CATS[S.gameId.slice(0,2)]+(S.venue?' · '+esc(S.venue):'')+'. Keep this sheet away from players. Tick each number as you call it if the laptop is unavailable.</p><table><tr><th>No.</th><th>Question</th><th>Answer</th><th>✓</th></tr>';
+  QS.forEach((q,i)=>h+='<tr><td class="n">'+letterOf(i+1)+' '+(i+1)+'</td><td>'+esc(q[0])+'</td><td class="a">'+esc(q[1])+'</td><td class="t"></td></tr>');
+  doPrint(h+'</table></div>');
+};
+
+function next(){if(S.pos<74){S.pos++;S.revealed=false;save();renderCaller()}}
+function back(){if(S.pos>=0){S.pos--;S.revealed=true;save();renderCaller()}}
+function reveal(){if(S.pos>=0){S.revealed=!S.revealed;save();renderCaller()}}
+function fs(){const el=$('#callerWrap');if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen&&el.requestFullscreen()}
+$('#btnNext').onclick=next;$('#btnBack').onclick=back;$('#btnReveal').onclick=reveal;$('#btnFs').onclick=fs;
+$('#btnRound').onclick=()=>{if(confirm('Start a new round with the same printed cards? The called numbers will be cleared.')){S.order=shuffle(range(1,75),Math.random);S.pos=-1;S.revealed=false;save();renderCaller()}};
+$('#pattern').onchange=e=>{S.pattern=e.target.value;save();renderCaller()};
+document.addEventListener('keydown',e=>{
+  if(!$('#tab-caller').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.code==='Space'||e.key==='ArrowRight'){e.preventDefault();next()}
+  else if(e.key==='r'||e.key==='R')reveal();
+  else if(e.key==='b'||e.key==='B'||e.key==='ArrowLeft')back();
+  else if(e.key==='f'||e.key==='F')fs();
+});
+
+$('#btnVerify').onclick=verify;
+$('#vInput').onkeydown=e=>{if(e.key==='Enter')verify()};
+function verify(){
+  const raw=$('#vInput').value.trim().toUpperCase(),res=$('#vResult'),msg=$('#vMsg');
+  let no;const m=raw.match(/^((NG|AF|WD|MX)-\d{4})-(\d+)$/);
+  if(m){if(m[1]!==S.gameId){res.className='result lose';res.textContent='Wrong game';msg.textContent='This card belongs to game '+m[1]+', but the current game is '+S.gameId+'.';$('#vCard').innerHTML='';return}no=+m[3]}
+  else no=parseInt(raw);
+  if(!no||no<1){res.className='result';res.textContent='';msg.textContent='Enter a card number.';return}
+  const r=checkWin(makeCard(S.gameId,no),called(),S.pattern);
+  res.className='result '+(r.win?'win':'lose');
+  res.textContent=r.win?'✔ BINGO! Valid win':'✘ Not yet';
+  msg.textContent='Card '+cardId(S.gameId,no)+' · pattern: '+PATTERNS[S.pattern]+' · '+r.count+'/25 squares marked · '+(S.pos+1)+' numbers called.';
+  $('#vCard').innerHTML=cardHTML(no,{marks:r.marks,win:r.cells});
+}
+$('#qCat').onchange=renderQuestions;$('#qSearch').oninput=renderQuestions;
+
+/* sanity check: each bank needs at least 75 unique answers */
+for(const k in BANKS){const a=new Set(BANKS[k].map(q=>q[1].toLowerCase()));if(a.size<75)alert('Question bank '+k+' needs at least 75 unique answers (has '+a.size+').')}
+renderAll();
+</script>
+</body>
