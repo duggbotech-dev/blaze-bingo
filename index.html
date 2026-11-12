@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blaze Bingo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">BLAZE <span>BINGO</span></div>
+  <div class="gamechip">Game <b id="hdrId"></b> · <span id="hdrCat"></span></div>
+  <nav>
+    <button data-tab="setup" class="on">1 · Setup &amp; Print</button>
+    <button data-tab="caller">2 · Caller</button>
+    <button data-tab="verify">3 · Check winner</button>
+    <button data-tab="questions">Questions</button>
+  </nav>
+</header>
+
+<main>
+<!-- SETUP -->
+<section class="tab on" id="tab-setup">
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <h2>Current game</h2>
+        <div class="bigid" id="curId"></div>
+        <dl class="kv">
+          <dt>Category</dt><dd id="curCat"></dd>
+          <dt>Venue</dt><dd id="curVenue"></dd>
+        </dl>
+        <p class="hint">Every printed card belongs to a Game ID. Keep the ID. You can reuse the same printed cards for many rounds, and reload the ID any time, even after closing the laptop.</p>
+        <div class="msg warn" id="snapWarn" hidden></div>
+      </div>
+
+      <div class="panel">
+        <h2>Start a new game</h2>
+        <div class="row">
+          <div><label for="newCat">Category</label>
+            <select id="newCat">
+              <option value="NG">Nigeria</option>
+              <option value="AF">Africa</option>
+              <option value="WD">World</option>
+              <option value="MX">Mixed (Nigeria + Africa + World)</option>
+            </select></div>
+          <div><label for="venue">Venue name (printed on cards)</label><input id="venue" maxlength="40" placeholder="e.g. Blaze, Lekki"></div>
+        </div>
+        <div class="btns"><button class="btn primary" id="btnNew">Create new game</button></div>
+        <label class="gap" for="loadId">…or reload a game you already printed cards for</label>
+        <div class="row">
+          <div><input id="loadId" placeholder="e.g. NG-4821"></div>
+          <div class="fit"><button class="btn" id="btnLoad">Load</button></div>
+        </div>
+        <div class="msg" id="setupMsg"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Print</h2>
+        <div class="row">
+          <div><label for="cardCount">Number of cards</label><input id="cardCount" type="number" min="1" max="1000" value="100"></div>
+          <div><label for="cardFrom">Start at card #</label><input id="cardFrom" type="number" min="1" value="1"></div>
+        </div>
+        <p class="hint">4 cards per A4 page. Save the PDF and take it to any print shop on a flash drive or WhatsApp. To print more later, start at the next number (for example 101). <span id="printedHint"></span></p>
+        <div class="btns">
+          <button class="btn gold" id="btnPrintCards">Save cards as PDF</button>
+          <button class="btn" id="btnPrintSheet">Save host answer sheet PDF</button>
+        </div>
+        <div class="progress" id="pdfProgress" hidden><div id="pdfBar"></div></div>
+        <div class="msg" id="pdfMsg"></div>
+        <div class="btns" id="pdfSaved" hidden>
+          <button class="btn primary" id="btnOpenPdf">Open PDF</button>
+          <button class="btn" id="btnShowPdf">Show in folder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel preview">
+        <h2>Card preview: card #<span id="pvNo">1</span></h2>
+        <div id="preview"></div>
+        <div class="btns center">
+          <button class="btn" id="pvPrev">◀ Prev</button>
+          <button class="btn" id="pvNext">Next ▶</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Recent games</h2>
+        <p class="hint">Reopen a game you created before. Its printed cards will still match.</p>
+        <div class="scroll short"><table class="qt" id="recent"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLER -->
+<section class="tab" id="tab-caller">
+  <div class="caller" id="callerWrap">
+    <div>
+      <div class="stage" id="stage">
+        <div class="ball"><div class="l" id="ballL">–</div><div class="n" id="ballN">?</div></div>
+        <div class="question" id="qText"></div>
+        <div class="answer hidden" id="aText">&nbsp;</div>
+        <div class="counter" id="counter"></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="btnNext">Next number ▶</button>
+        <button class="btn gold" id="btnReveal">Reveal answer</button>
+        <button class="btn" id="btnBack">◀ Back</button>
+        <button class="btn" id="btnTv">Open TV window</button>
+        <button class="btn" id="btnFs">Fullscreen</button>
+        <button class="btn" id="btnMute">Sound: on</button>
+        <button class="btn danger" id="btnRound">New round</button>
+      </div>
+      <p class="keys">Shortcuts: <kbd>Space</kbd> or <kbd>→</kbd> next · <kbd>R</kbd> reveal · <kbd>B</kbd> or <kbd>←</kbd> back · <kbd>F</kbd> fullscreen</p>
+    </div>
+    <div class="panel">
+      <h2>Called numbers</h2>
+      <div class="board" id="board"></div>
+      <div class="lastfew" id="lastfew"></div>
+      <label class="gap" for="pattern">Win pattern this round</label>
+      <select id="pattern">
+        <option value="line">Any line (row, column or diagonal)</option>
+        <option value="corners">Four corners</option>
+        <option value="full">Full house (whole card)</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section class="tab" id="tab-verify">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Someone shouted BINGO!</h2>
+      <p class="hint">Type the card number or full Card ID printed at the bottom of their card.</p>
+      <div class="row">
+        <div><input id="vInput" placeholder="e.g. 12 or NG-4821-012"></div>
+        <div class="fit"><button class="btn primary" id="btnVerify">Check</button></div>
+      </div>
+      <div class="result" id="vResult"></div>
+      <div class="msg" id="vMsg"></div>
+    </div>
+    <div class="panel preview"><div id="vCard"></div></div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="tab" id="tab-questions">
+  <div class="panel">
+    <h2>Question bank</h2>
+    <p class="hint">Each game draws its own 75 questions when it is created and keeps them, so printed cards always match. Editing a category here only affects games you create afterwards.</p>
+    <div class="row">
+      <div class="w260"><select id="qCat">
+        <option value="GAME">This game's 75 questions</option>
+        <option value="NG">Nigeria (edit)</option>
+        <option value="AF">Africa (edit)</option>
+        <option value="WD">World (edit)</option>
+      </select></div>
+      <div class="w320"><input id="qSearch" placeholder="Search questions or answers"></div>
+      <div class="counter fit" id="qCount"></div>
+    </div>
+
+    <div id="editor" hidden>
+      <div class="row editrow">
+        <div class="grow3"><label for="edQ" id="edLabel">Add a question</label><input id="edQ" placeholder="Question"></div>
+        <div><label for="edA">Answer <span id="edLen"></span></label><input id="edA" placeholder="Short answer (1–3 words)"></div>
+        <div class="fit"><button class="btn primary" id="edSave">Add</button></div>
+        <div class="fit"><button class="btn" id="edCancel" hidden>Cancel</button></div>
+      </div>
+      <div class="btns">
+        <button class="btn gold" id="bankSave">Save changes</button>
+        <button class="btn" id="bankDiscard">Discard changes</button>
+        <button class="btn" id="bankImport">Import CSV / TXT…</button>
+        <button class="btn" id="bankExportCsv">Export CSV</button>
+        <button class="btn" id="bankExportTxt">Export TXT</button>
+        <button class="btn danger" id="bankRestore">Restore default questions</button>
+      </div>
+      <div class="msg" id="bankMsg"></div>
+      <ul class="issues" id="bankIssues" hidden></ul>
+    </div>
+
+    <div class="scroll"><table class="qt" id="qTable"></table></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="btns end">
+      <button class="btn" id="modalCancel">Cancel</button>
+      <button class="btn primary" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

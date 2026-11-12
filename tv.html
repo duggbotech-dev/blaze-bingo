@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blaze Bingo · TV screen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="tv">
+<div class="stage" id="stage">
+  <div class="tvbrand">BLAZE <span>BINGO</span> <small id="tvVenue"></small></div>
+  <div class="ball"><div class="l" id="ballL">–</div><div class="n" id="ballN">?</div></div>
+  <div class="question" id="qText">Waiting for the host…</div>
+  <div class="answer hidden" id="aText">&nbsp;</div>
+  <div class="counter" id="counter"></div>
+  <div class="tvhint" id="tvHint">Drag this window to the TV, then press <kbd>F</kbd> or double-click for fullscreen</div>
+</div>
+<script type="module" src="/src/ui/tv.ts"></script>
+</body>
+</html>
