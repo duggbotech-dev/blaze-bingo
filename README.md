@@ -24,10 +24,15 @@ Code-signing certificates cost money, so the installers are not signed. The app 
 operating system just doesn't recognise the publisher.
 
 - **Windows:** a blue "Windows protected your PC" box appears. Click **More info**, then **Run anyway**.
-- **Mac:** double-clicking shows "cannot be opened because the developer cannot be verified".
-  Instead, **right-click** (or Control-click) the app in Applications, choose **Open**, then
-  **Open** again. You only do this the first time. On recent macOS versions you may need
-  System Settings → Privacy & Security → **Open Anyway**.
+- **Mac:** the first time you open the app, macOS says it "cannot verify the developer" or
+  "cannot check it for malicious software". Click **Done** (not "Move to Trash"), then:
+  1. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+  2. Next to "Blaze Bingo was blocked…", click **Open Anyway**, and enter the Mac's password.
+  3. Click **Open Anyway** once more in the box that appears.
+
+  You only do this once. On older macOS (13 and earlier) you can instead right-click the app in
+  Applications and choose **Open**, then **Open** again. If the Mac says the app "is damaged",
+  open Terminal and run `xattr -cr "/Applications/Blaze Bingo.app"`, then open it again.
 - **Windows 10 only:** the app uses Microsoft's WebView2, which is already part of Windows 11 and
   of most up-to-date Windows 10 laptops. If it is missing, the installer downloads it once, so
   do the *install* while you still have internet. After that the app never needs a connection.
