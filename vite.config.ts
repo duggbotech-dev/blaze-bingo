@@ -11,7 +11,8 @@ export default defineConfig({
     alias: { html2canvas: empty, dompurify: empty, canvg: empty },
   },
   build: {
-    target: "es2021",
+    // macOS uses the system Safari webview, which can be several years old
+    target: ["es2020", "safari13"],
     rollupOptions: {
       input: { main: resolve(__dirname, "index.html"), tv: resolve(__dirname, "tv.html") },
     },

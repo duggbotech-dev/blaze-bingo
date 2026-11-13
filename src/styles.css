@@ -134,3 +134,9 @@ body.tv .answer{font-size:clamp(26px,4.6vw,96px)}
 body.tv .counter{font-size:clamp(14px,1.6vw,28px)}
 body.tv .tvhint{position:absolute;bottom:2.5vh;left:0;right:0;color:var(--muted);font-size:14px;transition:opacity .6s}
 body.tv .tvhint.gone{opacity:0}
+
+/* older webviews without aspect-ratio */
+@supports not (aspect-ratio:1){
+  .preview .pcard{height:590px}
+  .board .bn{height:26px}
+}

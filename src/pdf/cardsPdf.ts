@@ -40,7 +40,8 @@ const baseSize = (text: string): number => (text.length > 14 ? 7 : text.length >
 function pieces(text: string): { text: string; space: boolean }[] {
   const out: { text: string; space: boolean }[] = [];
   for (const word of text.split(/\s+/).filter(Boolean)) {
-    const parts = word.split(/(?<=-)(?=[^-])/);
+    // no regex lookbehind here: older Safari webviews cannot parse it
+    const parts = word.match(/[^-]+-*|-+/g) ?? [word];
     parts.forEach((p, i) => out.push({ text: p, space: i === 0 }));
   }
   return out;
